@@ -21,7 +21,7 @@ const save = (k: string, v: string[]) => { try { localStorage.setItem(k, JSON.st
 
 /* Logo: neeche hamesha rangin badge (initials/icon) rehta hai, upar asli logo load hote hi aa jata hai.
    Isliye koi tile kabhi khaali ya toota hua nahi dikhta. */
-function Logo({ p, size }: { p: Platform; size: number }) {
+export function Logo({ p, size }: { p: Platform; size: number }) {
   const [ok, setOk] = useState(false);
   const ref = useCallback((img: HTMLImageElement | null) => {
     if (img && img.complete && img.naturalWidth > 0) setOk(true); // hydrate se pehle hi load ho chuka ho to

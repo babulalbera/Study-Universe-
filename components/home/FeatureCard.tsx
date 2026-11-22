@@ -11,9 +11,15 @@ export default function FeatureCard({ card, index }: { card: FeatureCardData; in
     "--i": index, "--c": card.color, "--b1": `${card.bg1}cc`, "--b2": `${card.bg2}e6`,
     "--bd": `${card.color}38`, "--gl": `${card.color}4d`,
   } as CSSProperties;
+  const premium = card.href === "/free-course"; // Premium wala card: sona ka tag
 
   const inner = (
     <>
+      {premium && (
+        <span aria-hidden="true" style={{ position: "absolute", left: 10, top: 10, zIndex: 2, padding: "3px 9px", borderRadius: 999, fontSize: 11, fontWeight: 700, color: "#1a1424", background: "linear-gradient(180deg,#ffe082,#d4af37)", boxShadow: "0 4px 12px rgba(212,175,55,.35)" }}>
+          👑 Premium
+        </span>
+      )}
       <span className="dot" />
       <span className="ico">
         <Image src={card.icon} alt="" width={48} height={48} draggable={false} />
