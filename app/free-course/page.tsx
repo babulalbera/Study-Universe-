@@ -32,7 +32,10 @@ export default async function FreeCoursePage({ searchParams }: { searchParams: P
   if (!status.premium) {
     const [teasers, providers, socials] = await Promise.all([getPlatformTeasers(), getProviderChoices(), getHomeSocials()]);
     return (
-      <PremiumLock platforms={teasers} providers={providers} socials={socials} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
+      <>
+        <PageHeader title="🎓 Free Course" subtitle="Premium members ke liye. 24 ghante ka pass free me milta hai" />
+        <PremiumLock platforms={teasers} providers={providers} socials={socials} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
+      </>
     );
   }
 
