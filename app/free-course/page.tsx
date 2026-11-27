@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Free Course" };
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
-  ok: { ok: true, text: "🎉 Unlock ho gaya! Ab 24 ghante ke liye Premium chalu hai." },
+  ok: { ok: true, text: "🎉 Verify ho gaya! Ab 24 ghante ke liye Premium chalu hai." },
   empty: { ok: false, text: "Pehle access key daalo, ya Get Key dabao." },
   badcode: { ok: false, text: "Invalid key! Sahi key daalo ya naya Get Key karo." },
   expired: { ok: false, text: "Ye code purana ho gaya (60 minute). Naya code generate karo." },

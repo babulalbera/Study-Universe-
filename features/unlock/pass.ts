@@ -27,3 +27,12 @@ export async function grantPass(userId: string) {
   if (cur && new Date(cur.premium_until).getTime() >= until.getTime()) return;
   await admin.from("premium_members").upsert({ user_id: userId, premium_until: until.toISOString(), source: "ad" }, { onConflict: "user_id" });
 }
+
+// Token ek hi baar kharch hota hai: sirf wahi request jeet'ti hai jo used_at ko null se badalti hai. Phir pass milta hai.
+export async function consumeAndGrant(tokenId: string, userId: string): Promise<boolean> {
+  const admin = createAdminClient();
+  const { data: won } = await admin.from("unlock_tokens").update({ used_at: new Date().toISOString() }).eq("id", tokenId).is("used_at", null).select("id");
+  if (!won?.length) return false;
+  await grantPass(userId);
+  return true;
+}

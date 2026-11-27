@@ -14,6 +14,13 @@ export default function LockGate({ platforms, card, defaultOpen, expiredOn }: {
   const opener = useRef<HTMLElement | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
 
+  // Short link doosre tab me khula ho aur wahan unlock ho gaya ho, to is tab par wapas aate hi page refresh
+  useEffect(() => {
+    const onVisible = () => { if (document.visibilityState === "visible") router.refresh(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [router]);
+
   // Galat/sahi key ke baad page wapas aata hai: popup apne aap khula rahe taaki message dikhe
   useEffect(() => { if (defaultOpen) setOpen(true); }, [defaultOpen]);
 

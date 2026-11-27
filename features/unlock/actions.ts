@@ -7,7 +7,7 @@ import { getPremium } from "@/lib/premium";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getEnabledProviders } from "./providers";
 import { shorten } from "./shortener";
-import { CODE_VALID_MS, grantPass, makeCode, normalizeCode } from "./pass";
+import { CODE_VALID_MS, consumeAndGrant, makeCode, normalizeCode } from "./pass";
 
 const WINDOW_MS = 25 * 60 * 1000;
 const DAILY_CAP = 15;      // ek user din me itne hi code generate kar sakta hai
@@ -78,9 +78,6 @@ export async function redeemCode(formData: FormData) {
   if (t.used_at) fail("used");
   if (Date.now() - new Date(t.created_at).getTime() > CODE_VALID_MS) fail("expired");
 
-  // Ek hi baar: sirf wahi request jeet'ti hai jo used_at ko null se badalti hai
-  const { data: won } = await admin.from("unlock_tokens").update({ used_at: new Date().toISOString() }).eq("id", t.id).is("used_at", null).select("id");
-  if (!won?.length) fail("used");
-  await grantPass(user.id);
+  if (!(await consumeAndGrant(t.id, user.id))) fail("used");
   redirect("/free-course?unlock=ok");
 }

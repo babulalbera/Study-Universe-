@@ -21,20 +21,23 @@ export default function PremiumLock({ platforms, providers, socials, expiredOn, 
       <div className="ph-vin">
         <div className="ph-vlogo"><Image src="/images/logo.webp" alt="Study Universe" width={96} height={96} priority /></div>
         <h2 className="ph-vtitle">Premium Verification</h2>
-        <p className="ph-vsub">Get Key se mila access key yahan daalo aur Free Course unlock karo (24 Hours Validity).</p>
+        <p className="ph-vsub">Get Key dabao aur ads dekho. Wapas aate hi aap apne aap unlock ho jaoge, kuch copy-paste nahi karna (24 Hours Validity).</p>
         <ol className="ph-vsteps">
           <li><b>1</b> Get Key</li>
           <li><b>2</b> Ads dekho</li>
-          <li><b>3</b> Key paste karo</li>
+          <li><b>3</b> Auto unlock ✅</li>
         </ol>
 
         {can ? (
           <form action={redeemCode} className="ph-vform">
-            <input className="ph-vinput" name="code" placeholder="ENTER ACCESS KEY" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={20} aria-label="Access key" />
             {providers.map((p, i) => (
-              <GenerateButton key={p.id} providerId={p.id} label={providers.length > 1 ? `🔑 Get Key (Server ${i + 1}: ${p.name})` : "🔑 Get Key"} />
+              <GenerateButton key={p.id} providerId={p.id} primary={i === 0} label={providers.length > 1 ? `🔑 Get Key (Server ${i + 1}: ${p.name})` : "🔑 Get Key"} />
             ))}
-            <RedeemButton />
+            <details className="ph-vman" open={!!notice && !notice.ok}>
+              <summary>Auto unlock nahi hua? Key paste karo</summary>
+              <input className="ph-vinput" name="code" placeholder="ENTER ACCESS KEY" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={20} aria-label="Access key" />
+              <RedeemButton />
+            </details>
           </form>
         ) : (
           <p className="ph-vsub" style={{ marginTop: 22 }}>Unlock abhi available nahi hai. Thodi der baad try karo.</p>
