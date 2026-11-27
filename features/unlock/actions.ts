@@ -65,7 +65,9 @@ export async function redeemCode(formData: FormData) {
     .gte("created_at", new Date(Date.now() - 10 * 60 * 1000).toISOString());
   if ((fails ?? 0) >= MAX_FAILS) fail("slow");
 
-  const code = normalizeCode(String(formData.get("code") ?? ""));
+  const raw = String(formData.get("code") ?? "").trim();
+  if (!raw) fail("empty"); // khaali box: galat koshish nahi gini jati
+  const code = normalizeCode(raw);
   const { data: t } = code
     ? await admin.from("unlock_tokens").select("id,created_at,used_at,shown_at").eq("user_id", user.id).eq("code", code).maybeSingle()
     : { data: null };

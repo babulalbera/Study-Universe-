@@ -4,6 +4,7 @@ import PlatformsHub from "@/components/courses/PlatformsHub";
 import PremiumLock from "@/components/courses/PremiumLock";
 import PremiumTimer from "@/components/courses/PremiumTimer";
 import { getPlatforms, getPlatformTeasers } from "@/features/platforms/queries";
+import { getHomeSocials } from "@/features/home/queries";
 import { getProviderChoices } from "@/features/unlock/providers";
 import { getPremium } from "@/lib/premium";
 
@@ -12,7 +13,8 @@ export const metadata: Metadata = { title: "Free Course" };
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
   ok: { ok: true, text: "🎉 Unlock ho gaya! Ab 24 ghante ke liye Premium chalu hai." },
-  badcode: { ok: false, text: "Code galat hai. Sahi code paste karo ya naya generate karo." },
+  empty: { ok: false, text: "Pehle access key daalo, ya Get Key dabao." },
+  badcode: { ok: false, text: "Invalid key! Sahi key daalo ya naya Get Key karo." },
   expired: { ok: false, text: "Ye code purana ho gaya (60 minute). Naya code generate karo." },
   used: { ok: false, text: "Ye code pehle hi use ho chuka hai. Naya code generate karo." },
   slow: { ok: false, text: "Bahut zyada galat koshish. 10 minute baad dobara try karo." },
@@ -28,12 +30,9 @@ export default async function FreeCoursePage({ searchParams }: { searchParams: P
 
   // Premium nahi: links kabhi load hi nahi hoti (database bhi rok deta hai). Sirf lock screen + platforms ka preview.
   if (!status.premium) {
-    const [teasers, providers] = await Promise.all([getPlatformTeasers(), getProviderChoices()]);
+    const [teasers, providers, socials] = await Promise.all([getPlatformTeasers(), getProviderChoices(), getHomeSocials()]);
     return (
-      <>
-        <PageHeader title="🎓 Free Course" subtitle="Premium members ke liye. 24 ghante ka pass free me milta hai" />
-        <PremiumLock platforms={teasers} providers={providers} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
-      </>
+      <PremiumLock platforms={teasers} providers={providers} socials={socials} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
     );
   }
 

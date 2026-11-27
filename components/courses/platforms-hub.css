@@ -161,3 +161,33 @@
 .ph-codeform input:focus { border-color: var(--gold, #d4af37); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #d4af37) 18%, transparent); }
 .ph-code { padding: 16px 22px; border-radius: 18px; font: 800 clamp(26px, 8vw, 38px)/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; color: var(--gold2, #ffd700); background: rgba(0, 0, 0, 0.45); border: 1px dashed var(--gold, #d4af37); user-select: all; word-break: break-all; text-shadow: 0 0 20px color-mix(in srgb, var(--gold, #d4af37) 50%, transparent); }
 .ph-lock-cta { width: 100%; }
+
+/* ===== Premium Verification card ===== */
+@keyframes ph-pulse { 50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold, #d4af37) 6%, transparent), 0 0 56px color-mix(in srgb, var(--gold, #d4af37) 60%, transparent); } }
+.ph-vcard { position: relative; max-width: 440px; margin: 22px auto 8px; padding: 1.5px; border-radius: 34px; background: conic-gradient(from var(--ph-a), var(--gold, #d4af37), color-mix(in srgb, var(--gold, #d4af37) 18%, transparent) 25%, var(--em, #34d399) 50%, color-mix(in srgb, var(--gold, #d4af37) 18%, transparent) 75%, var(--gold, #d4af37)); animation: ph-spin 8s linear infinite; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.75), 0 0 60px -12px color-mix(in srgb, var(--gold, #d4af37) 32%, transparent); }
+.ph-vin { border-radius: 33px; padding: 34px 20px 26px; text-align: center; background: radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--gold, #d4af37) 13%, transparent), transparent 62%), linear-gradient(180deg, #0e1420, #080b13); }
+.ph-vlogo { width: 106px; height: 106px; margin: 0 auto 20px; padding: 3px; border-radius: 50%; background: linear-gradient(145deg, var(--gold3, #ffe082), var(--gold, #d4af37), #b8860b); box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold, #d4af37) 14%, transparent), 0 0 40px color-mix(in srgb, var(--gold, #d4af37) 45%, transparent); animation: ph-pulse 3.5s ease-in-out infinite; }
+.ph-vlogo img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
+.ph-vtitle { margin: 0; font: 800 clamp(24px, 7vw, 31px)/1.1 var(--head, system-ui), system-ui, sans-serif; letter-spacing: 0.05em; text-transform: uppercase; }
+.ph-vsub { margin: 12px auto 0; max-width: 340px; font-size: 14.5px; line-height: 1.55; opacity: 0.72; }
+.ph-vsteps { list-style: none; display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin: 16px 0 0; padding: 0; }
+.ph-vsteps li { display: flex; align-items: center; gap: 6px; padding: 5px 11px 5px 5px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+.ph-vsteps b { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #1a1424; background: linear-gradient(180deg, var(--gold3, #ffe082), var(--gold, #d4af37)); }
+.ph-vform { display: grid; gap: 12px; margin-top: 22px; }
+.ph-vinput { width: 100%; padding: 17px 16px; border-radius: 20px; text-align: center; background: rgba(5, 8, 16, 0.92); border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 35%, transparent); color: inherit; font: 700 17px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.14em; text-transform: uppercase; outline: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+.ph-vinput::placeholder { font-weight: 600; letter-spacing: 0.12em; opacity: 0.4; }
+.ph-vinput:focus { border-color: var(--gold, #d4af37); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #d4af37) 18%, transparent), 0 0 30px color-mix(in srgb, var(--gold, #d4af37) 14%, transparent); }
+.ph-vget, .ph-vverify, .ph-vyt { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 16px; border-radius: 20px; font-size: 16.5px; font-weight: 700; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.2s; }
+.ph-vget { background: rgba(5, 8, 16, 0.92) !important; border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 35%, transparent) !important; }
+.ph-vget:hover:not(:disabled) { border-color: var(--gold, #d4af37) !important; transform: translateY(-2px); box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--gold, #d4af37) 45%, transparent); }
+.ph-vverify { position: relative; overflow: hidden; font-weight: 800; color: #1a1424; background: linear-gradient(90deg, var(--gold3, #ffe082), var(--gold, #d4af37) 55%, #ff7a00) !important; box-shadow: 0 14px 32px -10px color-mix(in srgb, var(--gold, #d4af37) 55%, transparent); }
+.ph-vverify::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%); transform: translateX(-130%); animation: ph-shine 3.4s ease-in-out infinite; }
+.ph-vverify:hover:not(:disabled) { transform: translateY(-2px); }
+.ph-vget:disabled, .ph-vverify:disabled { opacity: 0.65; cursor: default; }
+.ph-vyt { margin-top: 12px; color: #fff; font-weight: 800; background: linear-gradient(180deg, #ef4444, #dc2626); box-shadow: 0 14px 30px -10px rgba(220, 38, 38, 0.6); }
+.ph-vyt:hover { transform: translateY(-2px); }
+.ph-vhelp { margin: 16px 0 0; font-size: 14.5px; opacity: 0.78; }
+.ph-vhelp a { color: var(--gold2, #ffd700); font-weight: 700; }
+.ph-vmsg { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; animation: ph-in 0.4s both; }
+.ph-vmsg.err { color: #f87171; }
+.ph-vmsg.ok { color: #4ade80; }
