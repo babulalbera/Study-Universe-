@@ -11,16 +11,16 @@ import { LIFETIME_YEAR } from "@/lib/premium";
 import type { Profile } from "@/types/database";
 
 const PER_PAGE = 50;
-type Row = { id: string; email: string; name: string; role: string; joined: string; premium: string | null };
+type Row = { id: string; email: string; name: string; role: string; joined: string; premium: string | null; source?: string };
 
 const selectStyle = { height: 36, borderRadius: 10, background: "#000", color: "#fff", border: "1px solid rgba(255,255,255,.2)" } as const;
 
-function premiumLabel(iso: string | null) {
+function premiumLabel(iso: string | null, source?: string) {
   if (!iso) return "—";
   const d = new Date(iso);
   if (d.getFullYear() >= LIFETIME_YEAR) return "👑 Lifetime";
   if (d.getTime() <= Date.now()) return "Khatam";
-  return `👑 ${d.toLocaleDateString("hi-IN")} तक`;
+  return `👑 ${d.toLocaleDateString("hi-IN")} तक${source === "ad" ? " (ad pass)" : ""}`;
 }
 
 export default async function AdminUsersPage({ searchParams }: { searchParams: Promise<{ ok?: string; error?: string; page?: string }> }) {
@@ -54,9 +54,9 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
 
   // Premium ki tareekh (admin hi padh sakta hai)
   const sb = await createClient();
-  const { data: pm } = await sb.from("premium_members").select("user_id,premium_until").in("user_id", rows.map((r) => r.id));
-  const until = new Map(((pm ?? []) as { user_id: string; premium_until: string }[]).map((p) => [p.user_id, p.premium_until]));
-  rows = rows.map((r) => ({ ...r, premium: until.get(r.id) ?? null }));
+  const { data: pm } = await sb.from("premium_members").select("user_id,premium_until,source").in("user_id", rows.map((r) => r.id));
+  const until = new Map(((pm ?? []) as { user_id: string; premium_until: string; source: string }[]).map((p) => [p.user_id, p]));
+  rows = rows.map((r) => ({ ...r, premium: until.get(r.id)?.premium_until ?? null, source: until.get(r.id)?.source }));
 
   return (
     <>
@@ -95,7 +95,7 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: P
               ) : (
                 <form action={setPremium} className="flex gap-2 items-center flex-wrap">
                   <input type="hidden" name="id" value={r.id} />
-                  <span className="adm-tag">{premiumLabel(r.premium)}</span>
+                  <span className="adm-tag">{premiumLabel(r.premium, r.source)}</span>
                   <select name="plan" defaultValue="30" style={selectStyle}>
                     <option value="30">+30 दिन</option>
                     <option value="90">+90 दिन</option>

@@ -44,7 +44,7 @@ export async function setPremium(formData: FormData) {
 
   const { error } = await supabase
     .from("premium_members")
-    .upsert({ user_id: id, premium_until: until.toISOString(), granted_by: admin.id }, { onConflict: "user_id" });
+    .upsert({ user_id: id, premium_until: until.toISOString(), granted_by: admin.id, source: "admin" }, { onConflict: "user_id" });
   if (error) back("error", `Premium nahi diya ja saka: ${error.message}`);
   await supabase.from("audit_logs").insert({ actor_id: admin.id, action: "premium_set", table_name: "premium_members", record_id: id, details: { plan, until: until.toISOString() } });
   revalidatePath("/admin/users");

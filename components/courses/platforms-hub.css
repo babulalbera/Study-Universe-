@@ -137,5 +137,27 @@
 .ph-lock-cta .ph-go { padding: 12px 20px; }
 .ph-lock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
 .ph-lcard { position: relative; display: grid; justify-items: center; gap: 8px; padding: 16px 6px 12px; border-radius: 20px; font-size: 12.5px; font-weight: 600; text-align: center; background: rgba(10, 8, 18, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); }
-.ph-lcard .ph-tile { filter: blur(2px) saturate(0.75); opacity: 0.8; }
 .ph-lcard::after { content: "🔒"; position: absolute; top: 8px; right: 8px; font-size: 13px; }
+
+/* 24 ghante ka free pass */
+.ph-steps { list-style: none; margin: 18px auto 0; padding: 0; display: grid; gap: 8px; max-width: 360px; text-align: left; font-size: 14px; }
+.ph-steps li { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.08); }
+.ph-steps b { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; color: #1a1424; background: linear-gradient(180deg, var(--gold3, #ffe082), var(--gold, #d4af37)); }
+.ph-unlock { position: relative; overflow: hidden; width: 100%; max-width: 360px; padding: 15px 20px; border-radius: 999px; font-size: 15px; font-weight: 800; color: #1a1424; background: linear-gradient(180deg, var(--gold3, #ffe082), var(--gold, #d4af37)); box-shadow: 0 12px 30px color-mix(in srgb, var(--gold, #d4af37) 38%, transparent); transition: transform 0.2s; }
+.ph-unlock::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 50%, transparent 70%); transform: translateX(-130%); animation: ph-shine 3.2s ease-in-out infinite; }
+.ph-unlock:hover:not(:disabled) { transform: translateY(-2px); }
+.ph-unlock:disabled { opacity: 0.6; cursor: default; }
+.ph-lock-cta { flex-direction: column; align-items: center; }
+.ph-note { margin: 0 0 14px; padding: 12px 16px; border-radius: 16px; font-size: 14px; font-weight: 600; text-align: center; animation: ph-in 0.4s both; }
+.ph-note.ok { color: #052e1b; background: linear-gradient(180deg, #86efac, #4ade80); }
+.ph-note.err { color: #fecaca; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.4); }
+.ph-timer { display: inline-block; margin: 0 0 14px; padding: 8px 16px; border-radius: 999px; font-size: 13.5px; background: rgba(255, 255, 255, 0.07); border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 40%, transparent); }
+.ph-timer b { color: var(--gold2, #ffd700); font-variant-numeric: tabular-nums; }
+
+/* Code unlock */
+.ph-or { margin: 22px 0 10px; font-size: 13px; opacity: 0.65; }
+.ph-codeform { display: flex; gap: 8px; max-width: 380px; margin: 0 auto 6px; }
+.ph-codeform input { flex: 1; min-width: 0; padding: 13px 16px; border-radius: 999px; background: rgba(10, 8, 18, 0.7); border: 1px solid rgba(255, 255, 255, 0.18); color: inherit; font: 700 16px ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.06em; text-transform: uppercase; outline: 0; transition: border-color 0.2s, box-shadow 0.2s; }
+.ph-codeform input:focus { border-color: var(--gold, #d4af37); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gold, #d4af37) 18%, transparent); }
+.ph-code { padding: 16px 22px; border-radius: 18px; font: 800 clamp(26px, 8vw, 38px)/1.1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; color: var(--gold2, #ffd700); background: rgba(0, 0, 0, 0.45); border: 1px dashed var(--gold, #d4af37); user-select: all; word-break: break-all; text-shadow: 0 0 20px color-mix(in srgb, var(--gold, #d4af37) 50%, transparent); }
+.ph-lock-cta { width: 100%; }

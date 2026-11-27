@@ -2,24 +2,37 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import PlatformsHub from "@/components/courses/PlatformsHub";
 import PremiumLock from "@/components/courses/PremiumLock";
+import PremiumTimer from "@/components/courses/PremiumTimer";
 import { getPlatforms, getPlatformTeasers } from "@/features/platforms/queries";
-import { getHomeSocials } from "@/features/home/queries";
+import { getProviderChoices } from "@/features/unlock/providers";
 import { getPremium } from "@/lib/premium";
 
 export const metadata: Metadata = { title: "Free Course" };
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
+const NOTICES: Record<string, { ok: boolean; text: string }> = {
+  ok: { ok: true, text: "🎉 Unlock ho gaya! Ab 24 ghante ke liye Premium chalu hai." },
+  badcode: { ok: false, text: "Code galat hai. Sahi code paste karo ya naya generate karo." },
+  expired: { ok: false, text: "Ye code purana ho gaya (60 minute). Naya code generate karo." },
+  used: { ok: false, text: "Ye code pehle hi use ho chuka hai. Naya code generate karo." },
+  slow: { ok: false, text: "Bahut zyada galat koshish. 10 minute baad dobara try karo." },
+  limit: { ok: false, text: "Aaj ke liye bahut zyada code ban gaye. Kal dobara try karo." },
+  error: { ok: false, text: "Short link nahi ban paya. Thodi der baad dobara try karo." },
+  off: { ok: false, text: "Unlock abhi available nahi hai. Thodi der baad try karo." },
+};
 
-export default async function FreeCoursePage() {
+export default async function FreeCoursePage({ searchParams }: { searchParams: Promise<{ unlock?: string }> }) {
+  const { unlock } = await searchParams;
+  const notice = unlock ? NOTICES[unlock] ?? null : null;
   const status = await getPremium();
 
-  // Premium nahi: links kabhi load hi nahi hoti (database bhi rok deta hai). Sirf lock screen + preview.
+  // Premium nahi: links kabhi load hi nahi hoti (database bhi rok deta hai). Sirf lock screen + platforms ka preview.
   if (!status.premium) {
-    const [teasers, socials] = await Promise.all([getPlatformTeasers(), getHomeSocials()]);
+    const [teasers, providers] = await Promise.all([getPlatformTeasers(), getProviderChoices()]);
     return (
       <>
-        <PageHeader title="🎓 Free Course" subtitle="Sirf Premium members ke liye" />
-        <PremiumLock platforms={teasers} socials={socials} expiredOn={status.expired && status.until ? fmt(status.until) : null} />
+        <PageHeader title="🎓 Free Course" subtitle="Premium members ke liye. 24 ghante ka pass free me milta hai" />
+        <PremiumLock platforms={teasers} providers={providers} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
       </>
     );
   }
@@ -29,6 +42,8 @@ export default async function FreeCoursePage() {
   return (
     <>
       <PageHeader title="🎓 Free Course" subtitle={sub} />
+      {notice?.ok && <div className="ph-note ok" role="status">{notice.text}</div>}
+      {status.until && !status.lifetime && <PremiumTimer until={status.until} />}
       <PlatformsHub platforms={platforms} />
     </>
   );
