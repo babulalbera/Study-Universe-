@@ -44,10 +44,10 @@ export default async function GetCodePage({ params }: { params: Promise<{ token:
   }
 
   const msg: Record<"expired" | "used" | "invalid" | "other", string> = {
-    expired: "Ye link purana ho gaya. Free Course page par jaakar naya Get Key karo.",
+    expired: "Ye link purana ho gaya. Free Course page par jaakar naya key lo.",
     used: "Ye link pehle hi use ho chuka hai.",
     invalid: "Ye link sahi nahi hai.",
-    other: "Ye link kisi aur account ka hai. Jis account se Get Key kiya tha usi se login karo.",
+    other: "Ye link kisi aur account ka hai. Jis account se key li thi, usi se login karo.",
   };
   const loginHref = `/login?next=${encodeURIComponent(`/get-code/${token}`)}`;
   const btn = { display: "block", textAlign: "center" } as const;
@@ -61,18 +61,18 @@ export default async function GetCodePage({ params }: { params: Promise<{ token:
             <>
               <div className="ph-crown" aria-hidden="true">⏳</div>
               <h2 className="ph-title">Verify ho raha hai...</h2>
-              <p className="ph-sub">Short link ke saare steps poore karke aao. Thodi der me aap apne aap unlock ho jaoge.</p>
+              <p className="ph-sub">Short link ke saare steps poore karke aao. Bas kuch second me aap apne aap unlock ho jaoge.</p>
               <CodeWait seconds={wait} />
             </>
           )}
           {state === "key" && (
             <>
               <div className="ph-crown" aria-hidden="true">🔑</div>
-              <h2 className="ph-title">Aap login nahi ho</h2>
-              <p className="ph-sub">Login karte hi aap apne aap unlock ho jaoge. Ya ye key copy karke Free Course page par paste karo.</p>
+              <h2 className="ph-title">Pehle login karo</h2>
+              <p className="ph-sub">Login karte hi aap apne aap unlock ho jaoge. Ya ye key copy karke Free Course page par daal do.</p>
               <CopyCode code={code} />
               <div className="ph-lock-cta">
-                <Link className="ph-unlock" href={loginHref} style={btn}>Login karke auto unlock</Link>
+                <Link className="ph-unlock" href={loginHref} style={btn}>Login karke unlock karo</Link>
                 <Link className="ph-btn" href="/free-course">Free Course par jao</Link>
               </div>
             </>
@@ -80,7 +80,7 @@ export default async function GetCodePage({ params }: { params: Promise<{ token:
           {state !== "fast" && state !== "key" && (
             <>
               <div className="ph-crown" aria-hidden="true">⚠️</div>
-              <h2 className="ph-title">Verify nahi hua</h2>
+              <h2 className="ph-title">Unlock nahi ho paya</h2>
               <p className="ph-sub">{msg[state]}</p>
               <div className="ph-lock-cta"><Link className="ph-unlock" href="/free-course" style={btn}>Free Course par jao</Link></div>
             </>

@@ -56,8 +56,8 @@ export default function LockGate({ platforms, card, defaultOpen, expiredOn }: {
           <h2 className="ph-title">Free Course Platforms</h2>
           <p className="ph-sub">
             {expiredOn
-              ? `Aapka pass ${expiredOn} ko khatam ho gaya. Kisi bhi platform par dabao aur naya key lekar dobara unlock karo.`
-              : "Kisi bhi platform par dabao. Access key lekar 24 ghante ke liye saari links unlock karo, bilkul free."}
+              ? `Aapka pass ${expiredOn} ko khatam ho gaya. Koi bhi platform chuno aur naya key lekar dobara unlock karo.`
+              : "Apna pasandida platform chuno. Free key lekar 24 ghante ke liye saari links unlock karo."}
           </p>
           <div className="ph-stats">
             <div><b>{platforms.length}</b><small>Platforms</small></div>
@@ -65,7 +65,7 @@ export default function LockGate({ platforms, card, defaultOpen, expiredOn }: {
             <div><b>100%</b><small>Free</small></div>
           </div>
           <div className="ph-lock-cta">
-            <button type="button" className="ph-unlock" onClick={show}>🔓 Unlock karo (24 Hours Free)</button>
+            <button type="button" className="ph-unlock" onClick={show}>🔓 24 ghante ke liye Free Unlock</button>
           </div>
         </div>
       </div>

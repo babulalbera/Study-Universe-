@@ -12,15 +12,15 @@ export const metadata: Metadata = { title: "Free Course" };
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
-  ok: { ok: true, text: "🎉 Verify ho gaya! Ab 24 ghante ke liye Premium chalu hai." },
-  empty: { ok: false, text: "Pehle access key daalo, ya Get Key dabao." },
-  badcode: { ok: false, text: "Invalid key! Sahi key daalo ya naya Get Key karo." },
-  expired: { ok: false, text: "Ye code purana ho gaya (60 minute). Naya code generate karo." },
-  used: { ok: false, text: "Ye code pehle hi use ho chuka hai. Naya code generate karo." },
-  slow: { ok: false, text: "Bahut zyada galat koshish. 10 minute baad dobara try karo." },
-  limit: { ok: false, text: "Aaj ke liye bahut zyada code ban gaye. Kal dobara try karo." },
-  error: { ok: false, text: "Short link nahi ban paya. Thodi der baad dobara try karo." },
-  off: { ok: false, text: "Unlock abhi available nahi hai. Thodi der baad try karo." },
+  ok: { ok: true, text: "Badhai ho! Verify ho gaya. Ab 24 ghante ke liye Premium chalu hai." },
+  empty: { ok: false, text: "Pehle apna access key daalo, ya \"Free Key lo\" dabao." },
+  badcode: { ok: false, text: "Ye key sahi nahi hai. Dhyan se dobara daalo, ya naya key lo." },
+  expired: { ok: false, text: "Ye key purana ho gaya (60 minute). Naya key lo." },
+  used: { ok: false, text: "Ye key pehle hi use ho chuka hai. Naya key lo." },
+  slow: { ok: false, text: "Bahut zyada galat koshish ho gayi. 10 minute baad dobara try karo." },
+  limit: { ok: false, text: "Aaj ke liye key ki limit poori ho gayi. Kal dobara aana." },
+  error: { ok: false, text: "Short link nahi ban paya. Thodi der baad dobara koshish karo." },
+  off: { ok: false, text: "Unlock abhi available nahi hai. Thodi der baad dobara koshish karo." },
 };
 
 export default async function FreeCoursePage({ searchParams }: { searchParams: Promise<{ unlock?: string }> }) {
@@ -33,7 +33,7 @@ export default async function FreeCoursePage({ searchParams }: { searchParams: P
     const [teasers, providers, socials] = await Promise.all([getPlatformTeasers(), getProviderChoices(), getHomeSocials()]);
     return (
       <>
-        <PageHeader title="🎓 Free Course" subtitle="Premium members ke liye. 24 ghante ka pass free me milta hai" />
+        <PageHeader title="🎓 Free Course" subtitle="Aapki mehnat ke liye: 24 ghante ka Premium pass bilkul free" />
         <PremiumLock platforms={teasers} providers={providers} socials={socials} expiredOn={status.expired && status.until ? fmt(status.until) : null} notice={notice} />
       </>
     );

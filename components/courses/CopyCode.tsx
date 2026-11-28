@@ -8,8 +8,8 @@ export default function CopyCode({ code }: { code: string }) {
   }
   return (
     <div style={{ display: "grid", gap: 12, justifyItems: "center", margin: "18px 0 6px" }}>
-      <div className="ph-code" aria-label="Aapka code">{code}</div>
-      <button type="button" className="ph-btn" onClick={copy}>{done ? "✓ Copy ho gaya" : "📋 Code copy karo"}</button>
+      <div className="ph-code" aria-label="Aapka key">{code}</div>
+      <button type="button" className="ph-btn" onClick={copy}>{done ? "✓ Copy ho gaya" : "📋 Key copy karo"}</button>
     </div>
   );
 }

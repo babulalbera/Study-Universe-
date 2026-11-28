@@ -6,7 +6,7 @@ export default function RedeemButton() {
   const mine = pending && !data?.get("provider");
   return (
     <button type="submit" className="ph-vverify" disabled={pending}>
-      {mine ? "⏳ Check ho raha hai..." : "🔓 Verify & Unlock"}
+      {mine ? "⏳ Check ho raha hai..." : "🔓 Unlock karo"}
     </button>
   );
 }
