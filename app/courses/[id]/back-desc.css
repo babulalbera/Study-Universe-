@@ -1,0 +1,5 @@
+/* Course / Folder ka vivaran: title ke neeche halka saaf box */
+.cv-desc { position: relative; max-width: 820px; margin: 2px 0 18px; padding: 14px 16px 14px 20px; border-radius: 18px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(255, 255, 255, 0.09); box-shadow: 0 12px 30px -20px rgba(0, 0, 0, 0.7); }
+.cv-desc::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, var(--gold3, #ffe082), var(--gold, #d4af37)); }
+.cv-desc p { margin: 0; font-family: var(--dev, inherit); font-size: 14px; line-height: 1.7; white-space: pre-line; overflow-wrap: anywhere; opacity: 0.9; }
+@media (min-width: 640px) { .cv-desc { padding: 16px 20px 16px 24px; } .cv-desc p { font-size: 15px; } }

@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/ui/PageHeader";
+import BackLink from "@/components/ui/BackLink";
 import EmptyState from "@/components/ui/EmptyState";
 import DoneTick from "@/components/courses/DoneTick";
 import FolderCardShell from "@/components/courses/FolderCardShell";
@@ -17,6 +18,7 @@ import type { Course } from "@/types/database";
 import "../courses.css";
 import "./detail.css"; // Videos ka 1/2 column grid aur video card (sirf is page ke liye)
 import "./folders.css"; // Folder cards
+import "./back-desc.css"; // Vivaran ka box
 
 export const metadata: Metadata = { title: "Course" };
 
@@ -116,26 +118,23 @@ export default async function CourseDetailPage({ params, searchParams }: { param
   const cur = folderParam && UUID.test(folderParam) ? groups.find((g) => g.folder.id === folderParam) ?? null : null;
   const parent = cur?.folder.parent_id ? groups.find((g) => g.folder.id === cur.folder.parent_id) ?? null : null;
   const backHref = cur ? (parent ? `/courses/${id}?folder=${parent.folder.id}` : `/courses/${id}`) : "/courses";
-  const backLabel = cur ? (parent ? `← ${parent.folder.title}` : "← सभी Folders") : "← सभी Courses";
+  const backTitle = cur ? (parent ? parent.folder.title : "सभी Folders") : "सभी Courses";
+  const desc = (cur ? cur.folder.description : course.description) || "";
 
   return (
     <>
+      <BackLink href={backHref} title={backTitle} />
       <PageHeader
         title={cur ? cur.folder.title : course.title}
         subtitle={cur ? `${course.title} · ${cur.total} Lectures` : `All Contents · ${flat.length} Lectures`}
       />
-      <div className="su-row" style={{ marginBottom: 12 }}>
-        <Link href={backHref} className="su-btn">{backLabel}</Link>
-      </div>
-
-      {!cur && course.description && <p style={{ fontFamily: "var(--dev)", marginBottom: 12 }}>{course.description}</p>}
+      {desc ? <div className="cv-desc"><p>{desc}</p></div> : null}
 
       {cur ? (
         cur.total === 0 ? (
           <EmptyState icon="📁" title="इस Folder में अभी कुछ नहीं है" text="Admin जैसे ही Videos जोड़ेगा, यहाँ दिखेंगे।" />
         ) : (
           <div className="cvf-wrap">
-            {cur.folder.description && <p className="cvf-intro">{cur.folder.description}</p>}
             {folderCards(cur.children)}
             {cur.videos.length > 0 && (
               <>

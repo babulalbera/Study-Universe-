@@ -1,0 +1,9 @@
+/* Back button: sab pages par ek jaisa. Rang site ke theme (--gold) se aata hai. */
+.su-back-wrap { margin: 2px 0 14px; }
+.su-back { display: inline-flex; align-items: center; gap: 9px; padding: 5px 18px 5px 5px; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: 0.01em; color: inherit; text-decoration: none; background: rgba(255, 255, 255, 0.06); border: 1px solid color-mix(in srgb, var(--gold, #d4af37) 38%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, background 0.2s; }
+.su-back-ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #1a1424; background: linear-gradient(145deg, var(--gold3, #ffe082), var(--gold, #d4af37)); box-shadow: 0 4px 12px -2px color-mix(in srgb, var(--gold, #d4af37) 55%, transparent); transition: transform 0.2s; }
+.su-back:hover { border-color: var(--gold, #d4af37); background: rgba(255, 255, 255, 0.1); box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--gold, #d4af37) 60%, transparent); }
+.su-back:hover .su-back-ic { transform: translateX(-3px); }
+.su-back:active { transform: scale(0.96); }
+.su-back:focus-visible { outline: 2px solid var(--gold, #d4af37); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .su-back, .su-back-ic { transition: none; } }
