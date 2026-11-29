@@ -1,6 +1,9 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import type { Platform } from "@/features/platforms/data";
+import type { HubPlatform } from "@/features/platforms/types";
+import VerifyModal from "@/components/courses/VerifyModal";
 import { useToast } from "@/components/ui/Toast";
 import "./platforms-hub.css";
 
@@ -59,7 +62,14 @@ function Count({ to }: { to: number }) {
 
 type Filter = "all" | "top" | "pin";
 
-export default function PlatformsHub({ platforms }: { platforms: Platform[] }) {
+const cnt = (p: HubPlatform) => p.count ?? p.links.length;
+
+// locked=true: Premium nahi. Bilkul wahi hub dikhta hai, par kisi bhi box par dabane se links ki jagah Verify popup (lockCard) khulta hai.
+export default function PlatformsHub({ platforms, locked = false, lockCard, lockNotice = false, lockSub }: {
+  platforms: HubPlatform[]; locked?: boolean; lockCard?: ReactNode; lockNotice?: boolean; lockSub?: string;
+}) {
+  const router = useRouter();
+  const [modal, setModal] = useState(false);
   const toast = useToast();
   const root = useRef<HTMLElement>(null);
   const [q, setQ] = useState("");
@@ -74,34 +84,51 @@ export default function PlatformsHub({ platforms }: { platforms: Platform[] }) {
     setRec(load(KEY_REC));
     const sync = () => {
       const id = decodeURIComponent(window.location.hash.slice(1));
-      setOpenId(platforms.some((p) => p.id === id) ? id : null);
+      const hit = platforms.some((p) => p.id === id);
+      if (locked) { if (hit) setModal(true); setOpenId(null); } // lock: detail nahi, popup
+      else setOpenId(hit ? id : null);
       setLq("");
     };
     sync();
     window.addEventListener("hashchange", sync);
     return () => window.removeEventListener("hashchange", sync);
-  }, [platforms]);
+  }, [platforms, locked]);
+
+  // Galat/sahi key ke baad page wapas aata hai: popup khula rahe taaki message dikhe
+  useEffect(() => { if (locked && lockNotice) setModal(true); }, [locked, lockNotice]);
+  // Short link doosre tab me khula ho aur wahan unlock ho gaya ho, to is tab par wapas aate hi page refresh
+  useEffect(() => {
+    if (!locked) return;
+    const onVisible = () => { if (document.visibilityState === "visible") router.refresh(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => document.removeEventListener("visibilitychange", onVisible);
+  }, [locked, router]);
 
   useEffect(() => {
     if (openId) root.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [openId]);
 
-  const total = useMemo(() => platforms.reduce((s, p) => s + p.links.length, 0), [platforms]);
+  const total = useMemo(() => platforms.reduce((s, p) => s + cnt(p), 0), [platforms]);
   const index = useMemo(
     () => platforms.flatMap((p) => p.links.map((l) => ({ p, l, s: `${l.title} ${host(l.url)}`.toLowerCase() }))),
     [platforms],
   );
   const reversed = useMemo(() => [...platforms].reverse(), [platforms]);
-  const cur = platforms.find((p) => p.id === openId) ?? null;
+  const cur = locked ? null : platforms.find((p) => p.id === openId) ?? null;
   const ql = q.trim().toLowerCase();
-  const cards = platforms.filter((p) => (!ql || `${p.name} ${p.desc}`.toLowerCase().includes(ql)) && (f === "all" || (f === "top" ? p.links.length >= 10 : pins.includes(p.id))));
+  const cards = platforms.filter((p) => (!ql || `${p.name} ${p.desc}`.toLowerCase().includes(ql)) && (f === "all" || (f === "top" ? cnt(p) >= 10 : pins.includes(p.id))));
   const hits = ql.length > 1 ? index.filter((x) => x.s.includes(ql)).slice(0, 6) : [];
   const shelf = Array.from(new Set([...pins, ...rec]))
     .slice(0, 8)
     .map((id) => platforms.find((p) => p.id === id))
     .filter((p): p is Platform => !!p);
 
+  const closeModal = () => {
+    setModal(false);
+    if (lockNotice) router.replace("/free-course", { scroll: false }); // purana message hata do
+  };
   const open = (id: string) => {
+    if (locked) { setModal(true); return; }
     const next = [id, ...rec.filter((x) => x !== id)].slice(0, 6);
     setRec(next);
     save(KEY_REC, next);
@@ -204,7 +231,7 @@ export default function PlatformsHub({ platforms }: { platforms: Platform[] }) {
       <div className="ph-hero">
         <div className="ph-hero-in">
           <h2 className="ph-title">Free Course Platforms</h2>
-          <p className="ph-sub">Logo dabao, us platform ki saari links khul jayengi. Sab free, bina kisi fees ke.</p>
+          <p className="ph-sub">{locked ? (lockSub ?? "Kisi bhi platform par dabao aur ek chhota sa verification poora karke 24 ghante ke liye saari links unlock karo. Bilkul free.") : "Logo dabao, us platform ki saari links khul jayengi. Sab free, bina kisi fees ke."}</p>
           <div className="ph-stats">
             <div><b><Count to={platforms.length} /></b><small>Platforms</small></div>
             <div><b><Count to={total} />+</b><small>Links</small></div>
@@ -265,7 +292,7 @@ export default function PlatformsHub({ platforms }: { platforms: Platform[] }) {
               <span className="ph-d">{p.desc}</span>
               <span className="ph-cta">Explore <em>→</em></span>
             </button>
-            <span className="ph-badge">{p.links.length} links</span>
+            {cnt(p) > 0 && <span className="ph-badge">{cnt(p)} links</span>}
             <button type="button" className={`ph-pin${pins.includes(p.id) ? " on" : ""}`} onClick={() => togglePin(p.id)} aria-label={`${p.name} pin karo`} aria-pressed={pins.includes(p.id)}>
               {pins.includes(p.id) ? "★" : "☆"}
             </button>
@@ -273,6 +300,7 @@ export default function PlatformsHub({ platforms }: { platforms: Platform[] }) {
         ))}
       </div>
       {cards.length === 0 && hits.length === 0 && <p className="ph-empty">Kuch nahi mila. Filter ya search badal ke dekho.</p>}
+      {locked && <VerifyModal open={modal} onClose={closeModal}>{lockCard}</VerifyModal>}
     </section>
   );
 }

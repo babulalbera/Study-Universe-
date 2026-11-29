@@ -1,14 +1,14 @@
 import Image from "next/image";
 import GenerateButton from "@/components/courses/GenerateButton";
-import LockGate from "@/components/courses/LockGate";
+import PlatformsHub from "@/components/courses/PlatformsHub";
 import RedeemButton from "@/components/courses/RedeemButton";
 import { redeemCode } from "@/features/unlock/actions";
 import type { SocialLinkData } from "@/features/home/data";
-import type { Platform } from "@/features/platforms/data";
+import type { HubPlatform } from "@/features/platforms/types";
 
 // Premium nahi: platforms ki list. Kisi par dabane se "Premium Unlock" popup: Verify karo -> step complete karo -> website unlock (24 ghante).
 export default function PremiumLock({ platforms, providers, socials, expiredOn, notice }: {
-  platforms: Platform[]; providers: { id: string; name: string }[]; socials: SocialLinkData[];
+  platforms: HubPlatform[]; providers: { id: string; name: string }[]; socials: SocialLinkData[];
   expiredOn: string | null; notice: { ok: boolean; text: string } | null;
 }) {
   const pick = (re: RegExp) => socials.find((s) => re.test(`${s.key} ${s.name}`) && s.href && /^https?:/.test(s.href))?.href as string | undefined;
@@ -52,9 +52,8 @@ export default function PremiumLock({ platforms, providers, socials, expiredOn, 
     </div>
   );
 
-  return (
-    <section className="ph" aria-label="Free Course">
-      <LockGate platforms={platforms} card={card} defaultOpen={!!notice} expiredOn={expiredOn} />
-    </section>
-  );
+  const sub = expiredOn
+    ? `Aapka pass ${expiredOn} ko khatam ho gaya. Koi bhi platform chuno aur dobara verify karke 24 ghante ke liye unlock karo.`
+    : undefined;
+  return <PlatformsHub platforms={platforms} locked lockCard={card} lockNotice={!!notice} lockSub={sub} />;
 }

@@ -2,6 +2,7 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { coverUrl } from "@/lib/book-meta";
 import { PLATFORMS, type Platform } from "./data";
+import type { HubPlatform } from "./types";
 
 type LinkRow = { title: string; url: string; sort_order: number; created_at: string };
 type Row = {
@@ -37,8 +38,8 @@ export async function getPlatforms(): Promise<Platform[]> {
   }));
 }
 
-// Lock screen ke preview ke liye: sirf naam, logo aur rang. Links kabhi nahi (links=[] hamesha).
-export async function getPlatformTeasers(): Promise<Platform[]> {
+// Lock mode ke liye: naam, logo, rang aur links ki GINTI. Links (URL) kabhi nahi (links=[] hamesha).
+export async function getPlatformTeasers(): Promise<HubPlatform[]> {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("free_platforms")
@@ -47,9 +48,15 @@ export async function getPlatformTeasers(): Promise<Platform[]> {
     .order("sort_order")
     .order("created_at");
   const rows = (data ?? []) as Omit<Row, "free_platform_links">[];
-  if (error || rows.length === 0) return PLATFORMS.map((p) => ({ ...p, links: [] }));
+  if (error || rows.length === 0) return PLATFORMS.map((p) => ({ ...p, links: [], count: p.links.length }));
+
+  // Ginti database function se (RLS user ko links dikhne nahi deta, ye sirf number deta hai, URL nahi)
+  const counts = new Map<string, number>();
+  const { data: c } = await supabase.rpc("free_platform_counts");
+  for (const r of (c ?? []) as { slug: string; link_count: number | string }[]) counts.set(r.slug, Number(r.link_count));
+
   return rows.map((r) => ({
     id: r.slug, name: r.name, desc: r.description, color: r.color,
-    logo: coverUrl(r.logo_path) ?? r.logo_url ?? undefined, links: [],
+    logo: coverUrl(r.logo_path) ?? r.logo_url ?? undefined, links: [], count: counts.get(r.slug),
   }));
 }
