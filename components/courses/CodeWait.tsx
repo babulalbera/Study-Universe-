@@ -11,5 +11,5 @@ export default function CodeWait({ seconds }: { seconds: number }) {
     return () => clearInterval(id);
   }, []);
   useEffect(() => { if (left <= 0) router.refresh(); }, [left, router]);
-  return <div className="ph-timer" role="timer">⏳ {Math.max(0, left)} second me verify ho jayega...</div>;
+  return <div className="ph-timer" role="timer">⏳ {Math.max(0, left)} second me unlock ho jayega...</div>;
 }

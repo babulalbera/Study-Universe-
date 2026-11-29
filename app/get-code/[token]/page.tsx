@@ -44,10 +44,10 @@ export default async function GetCodePage({ params }: { params: Promise<{ token:
   }
 
   const msg: Record<"expired" | "used" | "invalid" | "other", string> = {
-    expired: "Ye link purana ho gaya. Free Course page par jaakar naya key lo.",
+    expired: "Ye link purana ho gaya. Free Course page par jaakar dobara verify karo.",
     used: "Ye link pehle hi use ho chuka hai.",
     invalid: "Ye link sahi nahi hai.",
-    other: "Ye link kisi aur account ka hai. Jis account se key li thi, usi se login karo.",
+    other: "Ye link kisi aur account ka hai. Jis account se verify kiya tha, usi se login karo.",
   };
   const loginHref = `/login?next=${encodeURIComponent(`/get-code/${token}`)}`;
   const btn = { display: "block", textAlign: "center" } as const;
@@ -60,8 +60,8 @@ export default async function GetCodePage({ params }: { params: Promise<{ token:
           {state === "fast" && (
             <>
               <div className="ph-crown" aria-hidden="true">⏳</div>
-              <h2 className="ph-title">Verify ho raha hai...</h2>
-              <p className="ph-sub">Short link ke saare steps poore karke aao. Bas kuch second me aap apne aap unlock ho jaoge.</p>
+              <h2 className="ph-title">Verification ho raha hai...</h2>
+              <p className="ph-sub">Short link ke saare steps poore karke aao. Bas kuch second me website apne aap unlock ho jayegi.</p>
               <CodeWait seconds={wait} />
             </>
           )}

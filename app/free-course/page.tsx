@@ -12,14 +12,14 @@ export const metadata: Metadata = { title: "Free Course" };
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("hi-IN", { day: "numeric", month: "short", year: "numeric" });
 const NOTICES: Record<string, { ok: boolean; text: string }> = {
-  ok: { ok: true, text: "Badhai ho! Verify ho gaya. Ab 24 ghante ke liye Premium chalu hai." },
-  empty: { ok: false, text: "Pehle apna access key daalo, ya \"Free Key lo\" dabao." },
-  badcode: { ok: false, text: "Ye key sahi nahi hai. Dhyan se dobara daalo, ya naya key lo." },
-  expired: { ok: false, text: "Ye key purana ho gaya (60 minute). Naya key lo." },
-  used: { ok: false, text: "Ye key pehle hi use ho chuka hai. Naya key lo." },
+  ok: { ok: true, text: "Badhai ho! Verification poora hua. Ab 24 ghante ke liye website unlock hai." },
+  empty: { ok: false, text: "Pehle verification key daalo, ya \"Verify karo\" dabao." },
+  badcode: { ok: false, text: "Ye key sahi nahi hai. Dhyan se dobara daalo, ya phir se verify karo." },
+  expired: { ok: false, text: "Ye verification purana ho gaya (60 minute). Dobara verify karo." },
+  used: { ok: false, text: "Ye verification pehle hi use ho chuka hai. Dobara verify karo." },
   slow: { ok: false, text: "Bahut zyada galat koshish ho gayi. 10 minute baad dobara try karo." },
-  limit: { ok: false, text: "Aaj ke liye key ki limit poori ho gayi. Kal dobara aana." },
-  error: { ok: false, text: "Short link nahi ban paya. Thodi der baad dobara koshish karo." },
+  limit: { ok: false, text: "Aaj ke liye verification ki limit poori ho gayi. Kal dobara aana." },
+  error: { ok: false, text: "Verification link nahi ban paya. Thodi der baad dobara koshish karo." },
   off: { ok: false, text: "Unlock abhi available nahi hai. Thodi der baad dobara koshish karo." },
 };
 
