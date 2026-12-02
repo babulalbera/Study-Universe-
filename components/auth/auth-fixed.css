@@ -1,0 +1,21 @@
+/* ===== AUTH: sirf "Continue with Google" — har screen par ek jaisa (mobile wala layout) =====
+   Pehle card ki chaudai (container query) se desktop par 2-column aur tablet par alag layout banta tha.
+   Yahan container band kar diya, to mobile / tablet / desktop sab par wahi ek column wala card dikhega. */
+
+.ac-wrap.ac-fixed{container-type:normal;container-name:none}
+
+/* card ki chaudai fix (bada screen ho tab bhi isse chaudha nahi) */
+.ac-wrap.ac-fixed .ac-tilt{max-width:480px}
+
+/* Krishna box: text ka size har screen par lagbhag ek jaisa */
+.ac-wrap.ac-fixed .ac-kq{font-size:clamp(13px,3.5vw,15px)}
+.ac-wrap.ac-fixed .ac-kmean{font-size:12.5px}
+
+/* chhote phone par photo thodi chhoti (pehle jaisa) */
+@media (max-width:411px){
+  .ac-wrap.ac-fixed .ac-korb{--os:54px;margin:18px}
+}
+
+/* Terms / Privacy line */
+.ac-wrap.ac-fixed .ac-alt{font-size:12.5px;line-height:1.6}
+.ac-wrap.ac-fixed .ac-alt a{color:var(--gold2);font-weight:600;border-bottom:1px solid color-mix(in srgb,var(--gold2) 40%,transparent)}

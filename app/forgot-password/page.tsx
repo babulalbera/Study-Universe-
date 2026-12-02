@@ -1,9 +1,6 @@
-import type { Metadata } from "next";
-import AuthCard from "@/components/auth/AuthCard";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Password bhool gaye", robots: { index: false, follow: true } };
-
-// Wahi premium card, seedha "Password भूल गए?" wale hisse se (Email par 6 ank ka code)
+// Ab Email/Password login nahi hai (sirf Google), isliye Password bhoolne ka option bhi nahi.
 export default function ForgotPasswordPage() {
-  return <AuthCard initial="forgot" />;
+  redirect("/login");
 }

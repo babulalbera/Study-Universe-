@@ -1,8 +1,6 @@
-import type { Metadata } from "next";
-import AuthCard from "@/components/auth/AuthCard";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = { title: "Signup", robots: { index: false, follow: true } };
-
+// Signup alag se nahi hai: Google se Continue karne par naya account apne aap ban jata hai.
 export default function SignupPage() {
-  return <AuthCard initial="signup" />;
+  redirect("/login");
 }
