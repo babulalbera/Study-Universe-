@@ -46,7 +46,6 @@ const I = {
   open: <><rect x="5" y="11" width="14" height="9" rx="2.5" /><path d="M8 11V8a4 4 0 017.6-1.7" /></>,
   out: <path d="M7 17L17 7M9 7h8v8" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
-  down: <path d="M12 4v15M6 13l6 6 6-6" />,
 };
 
 const CHANNELS: { key: Key; title: string; desc: string; cta: string; ctaDone: string; icon: ReactNode; match: (l: SocialLinkData) => boolean }[] = [
@@ -59,7 +58,6 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
   const [done, setDone] = useState<Done>(NONE);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
-  const [shake, setShake] = useState(false);
   const [note, setNote] = useState("");
   const box = useRef<HTMLDivElement>(null);
 
@@ -98,12 +96,6 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
     setNote("");
   };
 
-  const next = () => {
-    setNote("Pehle dono channel join karo");
-    setShake(true);
-    window.setTimeout(() => setShake(false), 500);
-  };
-
   // Tab dabane par focus popup ke andar hi ghoomta rahe
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Tab") return;
@@ -127,7 +119,6 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
             <span className="gt-ring" />
             <Image className="gt-pic" src="/images/krishna.webp" alt="" width={360} height={480} sizes="96px" />
           </div>
-          <p className="gt-eb" lang="hi">॥ जय श्री कृष्ण ॥</p>
           <p className="gt-brand">Study Universe</p>
           <h2 id="gt-h" className="gt-h">Join Our Community</h2>
           <p className="gt-sub" lang="hi">अपनी तैयारी को अगले स्तर पर ले जाएं।</p>
@@ -153,25 +144,13 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
             );
           })}
 
-          <div className={`gt-lock${unlocked ? " is-open" : ""}${shake ? " is-shake" : ""}`} role="status" aria-live="polite">
+          <div className={`gt-lock${unlocked ? " is-open" : ""}`} role="status" aria-live="polite">
             <span className="gt-lk">{svg(unlocked ? I.open : I.lock, 26)}</span>
             <h3 className="gt-lt">{unlocked ? "Study Universe Unlocked" : "Unlock Study Universe"}</h3>
             <p className="gt-ld" lang="hi">{unlocked ? "बहुत बढ़िया! अब आप आगे बढ़ सकते हैं।" : "दोनों चैनल जॉइन करने के बाद आगे बढ़ें।"}</p>
-            <span className="gt-bar" role="img" aria-label={`${count} of 2 done`}>
-              <i className={done.yt ? "on" : ""} />
-              <i className={done.tg ? "on" : ""} />
-            </span>
             {note && !unlocked ? <p className="gt-note">{note}</p> : null}
+            {unlocked ? <button type="button" className="gt-go" onClick={close}>Continue</button> : null}
           </div>
-
-          <p className="gt-foot">Learn • Grow • Achieve</p>
-          {unlocked ? (
-            <button type="button" className="gt-go" onClick={close}>Continue</button>
-          ) : (
-            <button type="button" className="gt-next" onClick={next} aria-label="Pehle dono channel join karo">
-              {svg(I.down, 24)}
-            </button>
-          )}
         </div>
       </div>
     </div>

@@ -115,7 +115,6 @@
 }
 
 /* ---------- Heading ---------- */
-.gt .gt-eb { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; letter-spacing: 0.1em; color: var(--g); opacity: 0.9; }
 .gt .gt-brand {
   margin: 4px 0 0;
   font-family: var(--font-serif), Georgia, serif;
@@ -188,7 +187,6 @@
 .gt .gt-btn:active { transform: scale(0.985); }
 .gt .gt-card.is-done .gt-btn { color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1px var(--acc); }
 .gt .gt-btn:focus-visible,
-.gt .gt-next:focus-visible,
 .gt .gt-go:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
 
 /* ---------- Unlock box ---------- */
@@ -209,9 +207,6 @@
 .gt .gt-ld { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
 .gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; color: var(--g); }
 
-.gt .gt-bar { display: flex; gap: 6px; margin-top: 6px; }
-.gt .gt-bar i { width: 34px; height: 4px; border-radius: 2px; background: rgba(231, 200, 114, 0.2); transition: background 0.3s, box-shadow 0.3s; }
-.gt .gt-bar i.on { background: var(--g); box-shadow: 0 0 8px rgba(231, 200, 114, 0.6); }
 
 /* Dono ho gaye: box sunehra, ek baar glow ki lehar */
 .gt .gt-lock.is-open { border-color: var(--g); background: rgba(231, 200, 114, 0.08); animation: gt-open 1s ease-out 1; }
@@ -219,37 +214,14 @@
   0% { box-shadow: 0 0 0 0 rgba(231, 200, 114, 0.55); }
   100% { box-shadow: 0 0 0 22px rgba(231, 200, 114, 0); }
 }
-/* Pehle join kiye bina arrow dabaya: box hilta hai */
-.gt .gt-lock.is-shake { animation: gt-shake 0.45s; }
-@keyframes gt-shake {
-  20%, 60% { transform: translateX(-6px); }
-  40%, 80% { transform: translateX(6px); }
-}
 
-/* ---------- Neeche ka hissa ---------- */
-.gt .gt-foot { margin: 14px 0 0; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
-.gt .gt-next {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  margin: 12px auto 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: #0b1410;
-  background: #f2efe9;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
-  transition: transform 0.2s;
-  -webkit-tap-highlight-color: transparent;
-}
-.gt .gt-next:active { transform: scale(0.94); }
+/* ---------- Continue button (unlock ke baad, box ke andar) ---------- */
 .gt .gt-go {
   display: block;
+  width: 100%;
   min-height: 48px;
-  margin: 12px auto 0;
-  padding: 0 44px;
+  margin: 12px 0 0;
+  padding: 0 24px;
   border: 0;
   border-radius: 999px;
   font-family: inherit;
@@ -275,8 +247,6 @@
 /* ---------- Chhoti / landscape screen: kam jagah le ---------- */
 @media (max-height: 760px) {
   .gt .gt-av { width: 64px; height: 64px; margin-bottom: 6px; }
-  .gt .gt-eb,
-  .gt .gt-foot { display: none; }
 }
 @media (max-height: 620px) {
   .gt .gt-av,
