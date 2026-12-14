@@ -6,7 +6,8 @@ import Footer from "@/components/layout/Footer";
 import BottomBar from "@/components/layout/BottomBar";
 import BackgroundFX from "@/components/layout/BackgroundFX";
 import KrishnaFrame from "@/components/layout/KrishnaFrame";
-import { getSiteSettings } from "@/features/home/queries";
+import CommunityGate from "@/components/home/CommunityGate";
+import { getHomeSocials, getSiteSettings } from "@/features/home/queries";
 import { ToastProvider } from "@/components/ui/Toast";
 import { SITE } from "@/lib/site";
 
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#020603", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSiteSettings();
+  const [settings, socials] = await Promise.all([getSiteSettings(), getHomeSocials()]);
   const courseHref = settings.course_url || "/courses";
   return (
     <html lang="hi" suppressHydrationWarning className={`${outfit.variable} ${space.variable} ${deva.variable} ${serif.variable}`}>
@@ -91,6 +92,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Footer />
           </div>
           <BottomBar courseHref={courseHref} />
+          <CommunityGate links={socials} />
         </ToastProvider>
       </body>
     </html>

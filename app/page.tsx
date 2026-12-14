@@ -3,7 +3,6 @@ import FeatureCard from "@/components/home/FeatureCard";
 import SocialLinks from "@/components/home/SocialLinks";
 import AnnouncementBanner from "@/components/home/AnnouncementBanner";
 import LandingHero from "@/components/home/LandingHero";
-import CommunityGate from "@/components/home/CommunityGate";
 import Marquee from "@/components/home/Marquee";
 import HowItWorks from "@/components/home/HowItWorks";
 import HomeEffects from "@/components/home/HomeEffects";
@@ -51,10 +50,9 @@ export default async function HomePage() {
       <JsonLd data={jsonLd} />
       <HomeEffects />
       <LandingHero />
-      <CommunityGate links={socials} />
       <AnnouncementBanner items={notices} />
       <Marquee />
-      <section className="rv" id="tools" style={{ scrollMarginTop: 84 }}>
+      <section className="rv">
         <div className="sec"><h2>Premium Study Tools</h2><i /></div>
         <div className="lg-grid tools">
           {cards.map((c, i) => <FeatureCard key={c.key} card={c} index={i} />)}
