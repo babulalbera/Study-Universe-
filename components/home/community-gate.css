@@ -1,0 +1,183 @@
+/* "Join Our Community" screen (CommunityGate.tsx).
+   Dark-brown + gold look. Sab rang .gt ke andar ke variables se aate hain,
+   isliye site ka theme badalne par bhi ye box same dikhta hai. */
+
+section.gt {
+  --gt-bg: #150c0d;
+  --gt-card: #251a1c;
+  --gt-line: #5b3f2d;
+  --gt-gold: #f6d99b;
+  --gt-gold-d: #c9974d;
+  --gt-mute: #b9a898;
+  --gt-dim: #8f7a68;
+  --gt-green: #22c55e;
+
+  position: relative;
+  isolation: isolate;
+  max-width: 520px;
+  margin: 20px auto;
+  padding: 34px 16px 22px;
+  border-radius: 30px;
+  text-align: center;
+  color: #fff;
+  font-family: var(--font-serif), var(--font-deva), Georgia, serif;
+  background:
+    radial-gradient(120% 42% at 50% 0%, rgba(150, 128, 126, 0.42), rgba(150, 128, 126, 0) 72%),
+    var(--gt-bg);
+  border: 1px solid rgba(201, 151, 77, 0.28);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), 0 0 44px rgba(201, 151, 77, 0.08);
+}
+
+/* ---------- Upar ka hissa ---------- */
+.gt .gt-cap {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  color: var(--gt-gold);
+  background: rgba(160, 118, 64, 0.28);
+  border: 1px solid rgba(246, 217, 155, 0.2);
+  box-shadow: 0 0 30px rgba(201, 151, 77, 0.22);
+}
+
+/* Premium touch: naam par ek baar sunehri chamak guzarti hai (sirf page load par) */
+.gt .gt-brand {
+  margin: 0;
+  font-size: clamp(32px, 9vw, 44px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  background: linear-gradient(100deg, var(--gt-gold) 0 40%, #fff6dc 50%, var(--gt-gold) 60% 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gt-sheen 2.6s ease-out 0.3s 1 forwards;
+}
+@keyframes gt-sheen { to { background-position: 0 0; } }
+
+.gt .gt-h { margin: 14px 0 0; font-size: clamp(22px, 6.4vw, 30px); font-weight: 700; line-height: 1.2; color: #fff; }
+.gt .gt-sub { margin: 10px 0 0; font-family: var(--font-deva), sans-serif; font-size: 14.5px; line-height: 1.6; color: var(--gt-mute); }
+.gt .gt-rule { height: 1px; margin: 22px 6px 6px; border: 0; background: linear-gradient(90deg, transparent, rgba(201, 151, 77, 0.55), transparent); }
+
+/* ---------- YouTube / Telegram cards ---------- */
+.gt .gt-card {
+  margin-top: 14px;
+  padding: 16px;
+  text-align: left;
+  border-radius: 22px;
+  background: var(--gt-card);
+  border: 1px solid var(--gt-line);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.gt .gt-yt { --acc: #ff5a52; --btn: #b92b2b; }
+.gt .gt-tg { --acc: #3fb0f5; --btn: #147fb8; }
+.gt .gt-card.is-done { border-color: var(--gt-gold-d); box-shadow: 0 0 22px rgba(201, 151, 77, 0.14); }
+
+.gt .gt-row { display: flex; align-items: center; gap: 10px; }
+.gt .gt-ic { display: grid; place-items: center; flex: none; color: var(--acc); }
+.gt .gt-t { flex: 1; min-width: 0; margin: 0; font-size: 19px; font-weight: 700; line-height: 1.2; color: #fff; }
+.gt .gt-pill {
+  flex: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gt-green);
+  background: rgba(34, 197, 94, 0.12);
+}
+.gt .gt-pill-ok { color: var(--gt-gold); background: rgba(246, 217, 155, 0.12); }
+.gt .gt-d { margin: 10px 0 14px; font-size: 14px; line-height: 1.5; color: var(--gt-mute); }
+
+.gt .gt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 16px;
+  border-radius: 16px;
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  background: var(--btn);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: filter 0.2s, transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gt .gt-btn:hover { filter: brightness(1.1); }
+.gt .gt-btn:active { transform: scale(0.985); }
+.gt .gt-card.is-done .gt-btn { color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1px var(--acc); }
+.gt .gt-btn:focus-visible,
+.gt .gt-next:focus-visible { outline: 2px solid var(--gt-gold); outline-offset: 3px; }
+
+/* ---------- Unlock box ---------- */
+.gt .gt-lock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 22px 16px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(201, 151, 77, 0.7);
+  background: rgba(246, 217, 155, 0.02);
+  transition: background 0.4s, border-color 0.4s;
+}
+.gt .gt-lk { display: grid; color: var(--gt-gold); }
+.gt .gt-lt { margin: 4px 0 0; font-size: 22px; font-weight: 500; line-height: 1.2; color: var(--gt-gold); }
+.gt .gt-ld { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 14.5px; line-height: 1.6; color: var(--gt-mute); }
+
+.gt .gt-dots { display: flex; gap: 8px; margin-top: 10px; }
+.gt .gt-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(246, 217, 155, 0.2); transition: background 0.3s, box-shadow 0.3s; }
+.gt .gt-dots i.on { background: var(--gt-gold); box-shadow: 0 0 10px rgba(246, 217, 155, 0.7); }
+
+/* Dono ho gaye: box sunehra, ek baar glow ki lehar */
+.gt .gt-lock.is-open { border-color: var(--gt-gold); background: rgba(246, 217, 155, 0.07); animation: gt-open 1s ease-out 1; }
+@keyframes gt-open {
+  0% { box-shadow: 0 0 0 0 rgba(246, 217, 155, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(246, 217, 155, 0); }
+}
+/* Pehle join kiye bina arrow dabaya: box hilta hai */
+.gt .gt-lock.is-shake { animation: gt-shake 0.45s; }
+@keyframes gt-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ---------- Neeche ka hissa ---------- */
+.gt .gt-foot { margin: 22px 0 0; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gt-dim); }
+.gt .gt-next {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 16px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #111;
+  background: #f4f1ee;
+  opacity: 0.8;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  transition: opacity 0.25s, transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.gt .gt-next:active { transform: scale(0.94); }
+.gt .gt-next.is-ready { opacity: 1; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(246, 217, 155, 0.25); animation: gt-nudge 1.5s ease-in-out 3; }
+@keyframes gt-nudge { 50% { transform: translateY(5px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  section.gt,
+  section.gt * { animation: none !important; transition: none !important; }
+}
