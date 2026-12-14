@@ -1,110 +1,81 @@
-/* "Join Our Community" POPUP v2 (CommunityGate.tsx)
-   Website jaisa: gehra hara-kala background, sunehri + emerald chamak, Krishna avatar.
-   Rang site ke theme (--gold, --em ...) se aate hain; na milen to neeche ke fallback rang lagte hain.
-   Phone par neeche se aati sheet, tablet/desktop par beech ka card. */
+/* "Join Our Community" POPUP v4 (CommunityGate.tsx)
+   - Blink hatane ke liye: blur-parda, ghoomti border aur chamakti ring hata di. Sirf khulte waqt ek baar animation.
+   - Phone (560px se chhota): neeche se aati sheet, chhote size ke saath taaki scroll na karna pade.
+   - Tablet / PC / desktop: beech ka card, bade size ke saath.
+   - Rang site ke theme (--gold, --em ...) se aate hain; na milen to fallback rang lagte hain. */
 
-@property --gt-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
-@keyframes gt-spin { to { --gt-a: 360deg; } }
 @keyframes gt-fade { from { opacity: 0; } }
-@keyframes gt-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
-@keyframes gt-sheet { from { opacity: 0; transform: translateY(44px); } }
-@keyframes gt-breathe { 50% { opacity: 0.55; transform: scale(1.08); } }
-@keyframes gt-sheen { to { background-position: 0 0; } }
+@keyframes gt-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes gt-sheet { from { opacity: 0; transform: translateY(40px); } }
+@keyframes gt-open {
+  0% { box-shadow: 0 0 0 0 rgba(231, 200, 114, 0.5); }
+  100% { box-shadow: 0 0 0 20px rgba(231, 200, 114, 0); }
+}
 
-/* ---------- Peeche ka dhundhla parda ---------- */
+/* ---------- Peeche ka parda (blur nahi: wahi flicker karta tha) ---------- */
 .gt-ov {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: grid;
-  place-items: center;
-  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  background: rgba(2, 6, 3, 0.8);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  place-items: end center;
+  padding: 0;
+  background: rgba(2, 6, 3, 0.88);
   overscroll-behavior: contain;
-  animation: gt-fade 0.3s ease-out;
+  animation: gt-fade 0.25s ease-out;
 }
-.gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.22s ease-in; }
+.gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in; }
 
-/* ---------- Popup card ---------- */
+/* ---------- Popup (phone: neeche ki sheet) ---------- */
 .gt-ov .gt {
   --g: var(--gold, #e7c872);
   --g3: var(--gold3, #f6e2a6);
   --g4: var(--gold4, #c9a24f);
   --e: var(--em, #34d399);
   --mute: #a9b8ae;
-  --dim: #7d8f84;
 
   position: relative;
-  width: min(100%, 420px);
-  border-radius: 28px;
+  width: 100%;
+  border-radius: 26px 26px 0 0;
   text-align: center;
   color: #fff;
   font-family: var(--font-outfit), system-ui, sans-serif;
-  background: linear-gradient(170deg, #0e1c15, #040a07);
+  border: 1px solid transparent;
+  border-bottom: 0;
   background:
-    radial-gradient(90% 46% at 50% 0%, color-mix(in srgb, var(--g) 16%, transparent), transparent 72%),
-    linear-gradient(170deg, #0e1c15, #040a07);
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(231, 200, 114, 0.14);
-  animation: gt-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    linear-gradient(170deg, #0e1c15, #040a07) padding-box,
+    linear-gradient(160deg, rgba(231, 200, 114, 0.8), rgba(231, 200, 114, 0.18) 38%, rgba(52, 211, 153, 0.4) 72%, rgba(231, 200, 114, 0.6)) border-box;
+  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.6);
+  animation: gt-sheet 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .gt-ov .gt:focus { outline: none; }
 
-/* Website ke hero jaisi ghoomti sunehri-hari border */
-.gt-ov .gt::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 2;
-  padding: 2px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(from var(--gt-a), transparent 0deg, var(--e) 16deg, var(--g) 30deg, var(--g3) 42deg, var(--g) 54deg, var(--e) 68deg, transparent 86deg, transparent 180deg, var(--e) 196deg, var(--g4) 210deg, var(--g3) 222deg, var(--g4) 234deg, var(--e) 248deg, transparent 266deg, transparent 360deg);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: gt-spin 5s linear infinite;
-}
-
-/* Andar ka hissa: chhoti screen par yahin scroll hota hai */
+/* Andar ka hissa (zarurat par yahin scroll hota hai) */
 .gt .gt-in {
   box-sizing: border-box;
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
+  max-height: 94vh;
+  max-height: 94dvh;
   overflow-y: auto;
-  padding: 24px 16px 18px;
-  border-radius: inherit;
+  overscroll-behavior: contain;
+  padding: 18px 14px calc(20px + env(safe-area-inset-bottom));
   scrollbar-width: none;
 }
 .gt .gt-in::-webkit-scrollbar { display: none; }
 
-/* ---------- Krishna avatar ---------- */
-.gt .gt-av { position: relative; width: 84px; height: 84px; margin: 0 auto 10px; }
-.gt .gt-aura {
-  position: absolute;
-  inset: -16px;
+/* ---------- Krishna avatar (sunehri-hari ring, sthir) ---------- */
+.gt .gt-av {
+  box-sizing: border-box;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 8px;
+  padding: 3px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(231, 200, 114, 0.4), transparent 68%);
-  filter: blur(6px);
-  animation: gt-breathe 4s ease-in-out infinite;
-}
-.gt .gt-ring {
-  position: absolute;
-  inset: -4px;
-  z-index: 2;
-  padding: 2px;
-  border-radius: 50%;
-  pointer-events: none;
-  background: conic-gradient(from var(--gt-a), var(--g), transparent 30%, var(--e) 55%, transparent 80%, var(--g));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: gt-spin 6s linear infinite;
+  background: conic-gradient(from 210deg, #e7c872, #34d399, #f6e2a6, #c9a24f, #e7c872);
+  box-shadow: 0 0 30px rgba(231, 200, 114, 0.3);
 }
 .gt .gt-pic {
-  position: relative;
   display: block;
+  box-sizing: border-box;
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -116,145 +87,170 @@
 
 /* ---------- Heading ---------- */
 .gt .gt-brand {
-  margin: 4px 0 0;
+  margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: clamp(30px, 8.6vw, 38px);
+  font-size: 30px;
   font-weight: 600;
-  line-height: 1.1;
-  background: linear-gradient(100deg, var(--g3) 0 40%, #fffaf0 50%, var(--g3) 60%, var(--g) 100%);
-  background-size: 250% 100%;
-  background-position: 100% 0;
+  line-height: 1.15;
+  color: var(--g);
+  background: linear-gradient(100deg, var(--g3), var(--g) 55%, var(--g4));
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: gt-sheen 2.4s ease-out 0.5s 1 forwards;
 }
-.gt .gt-h { margin: 6px 0 0; font-size: clamp(19px, 5.4vw, 22px); font-weight: 600; line-height: 1.2; color: #fff; }
-.gt .gt-sub { margin: 6px 0 2px; font-family: var(--font-deva), sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
+.gt .gt-h { margin: 4px 0 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25; color: #fff; }
+.gt .gt-sub { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
 
 /* ---------- YouTube / Telegram cards ---------- */
 .gt .gt-card {
   margin-top: 10px;
-  padding: 12px;
+  padding: 10px 12px 12px;
   text-align: left;
-  border-radius: 20px;
+  border-radius: 18px;
   background: linear-gradient(160deg, #10201a, #0a1410);
   border: 1px solid rgba(231, 200, 114, 0.2);
-  transition: border-color 0.25s, box-shadow 0.25s;
 }
-.gt .gt-yt { --acc: #ff6b61; --btn1: #d63a3a; --btn2: #b42323; }
-.gt .gt-tg { --acc: #4cb8f5; --btn1: #1a8fcb; --btn2: #0e74a8; }
-.gt .gt-card.is-done { border-color: rgba(231, 200, 114, 0.65); box-shadow: 0 0 24px rgba(231, 200, 114, 0.12); }
+.gt .gt-yt { --acc: #ff6b61; --b1: #d73535; --b2: #a31c20; --glow: rgba(215, 53, 53, 0.35); }
+.gt .gt-tg { --acc: #4cb8f5; --b1: #167bb5; --b2: #0e5f94; --glow: rgba(22, 123, 181, 0.4); }
+.gt .gt-card.is-done { border-color: rgba(231, 200, 114, 0.6); }
 
-.gt .gt-row { display: flex; align-items: center; gap: 12px; }
+.gt .gt-row { display: flex; align-items: center; gap: 10px; }
 .gt .gt-ic {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
   color: var(--acc);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.gt .gt-tx { flex: 1; min-width: 0; }
-.gt .gt-t { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.2; color: #fff; }
-.gt .gt-d { margin: 3px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+.gt .gt-t { flex: 1; min-width: 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 15.5px; font-weight: 600; line-height: 1.2; color: #fff; }
 .gt .gt-pill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: #4ade80; background: rgba(74, 222, 128, 0.12); }
 .gt .gt-pill-ok { color: var(--g); background: rgba(231, 200, 114, 0.14); }
+.gt .gt-d { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--mute); }
 
+/* ---------- Join / Subscribe button ---------- */
 .gt .gt-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
   min-height: 46px;
   margin-top: 10px;
-  padding: 0 16px;
+  padding: 0 14px;
   border-radius: 14px;
   font-size: 15px;
   font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
   color: #fff;
-  background: linear-gradient(180deg, var(--btn1), var(--btn2));
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
-  transition: filter 0.2s, transform 0.2s;
+  background: linear-gradient(135deg, var(--b1), var(--b2));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px var(--glow);
+  transition: transform 0.15s, filter 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.gt .gt-btn:hover { filter: brightness(1.1); }
-.gt .gt-btn:active { transform: scale(0.985); }
+.gt .gt-chip { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.gt .gt-btn:hover { filter: brightness(1.08); }
+.gt .gt-btn:active { transform: scale(0.98); }
 .gt .gt-card.is-done .gt-btn { color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1px var(--acc); }
+.gt .gt-card.is-done .gt-chip { background: rgba(255, 255, 255, 0.08); }
 .gt .gt-btn:focus-visible,
 .gt .gt-go:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
 
 /* ---------- Unlock box ---------- */
 .gt .gt-lock {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 4px;
+  gap: 0 12px;
   margin-top: 10px;
-  padding: 14px;
-  border-radius: 20px;
-  border: 1px solid rgba(231, 200, 114, 0.45);
+  padding: 12px;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid rgba(231, 200, 114, 0.4);
   background: rgba(231, 200, 114, 0.03);
-  transition: background 0.4s, border-color 0.4s;
 }
-.gt .gt-lk { display: grid; color: var(--g); }
-.gt .gt-lt { margin: 2px 0 0; font-family: var(--font-serif), Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--g); }
-.gt .gt-ld { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
-.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; color: var(--g); }
-
+.gt .gt-lk {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: var(--g);
+  background: rgba(231, 200, 114, 0.1);
+  border: 1px solid rgba(231, 200, 114, 0.35);
+}
+.gt .gt-lt { font-family: var(--font-serif), Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.15; color: var(--g); }
+.gt .gt-ld { margin: 2px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; line-height: 1.45; color: var(--mute); }
+.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12px; color: var(--g); }
 
 /* Dono ho gaye: box sunehra, ek baar glow ki lehar */
-.gt .gt-lock.is-open { border-color: var(--g); background: rgba(231, 200, 114, 0.08); animation: gt-open 1s ease-out 1; }
-@keyframes gt-open {
-  0% { box-shadow: 0 0 0 0 rgba(231, 200, 114, 0.55); }
-  100% { box-shadow: 0 0 0 22px rgba(231, 200, 114, 0); }
-}
-
-/* ---------- Continue button (unlock ke baad, box ke andar) ---------- */
+.gt .gt-lock.is-open { border-color: var(--g); background: rgba(231, 200, 114, 0.08); animation: gt-open 0.9s ease-out 1; }
 .gt .gt-go {
-  display: block;
-  width: 100%;
+  grid-column: 1 / -1;
   min-height: 48px;
-  margin: 12px 0 0;
+  margin-top: 12px;
   padding: 0 24px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 14px;
   font-family: inherit;
   font-size: 16px;
   font-weight: 600;
   color: #241a05;
   background: linear-gradient(135deg, #f6e2a6, #dcae5c);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(231, 200, 114, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 22px rgba(220, 174, 92, 0.3);
   cursor: pointer;
-  transition: filter 0.2s, transform 0.2s;
+  transition: transform 0.15s, filter 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
 .gt .gt-go:hover { filter: brightness(1.06); }
-.gt .gt-go:active { transform: scale(0.97); }
+.gt .gt-go:active { transform: scale(0.98); }
 
-/* ---------- Phone: neeche se aati sheet ---------- */
-@media (max-width: 559px) {
-  .gt-ov { place-items: end center; padding: 0; }
-  .gt-ov .gt { width: 100%; border-radius: 28px 28px 0 0; animation-name: gt-sheet; }
-  .gt .gt-in { max-height: 94vh; max-height: 94dvh; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+/* ---------- Tablet / PC / desktop: beech ka card, bade size ---------- */
+@media (min-width: 560px) {
+  .gt-ov { place-items: center; padding: 24px; }
+  .gt-ov .gt {
+    width: min(100%, 440px);
+    border-radius: 28px;
+    border-bottom: 1px solid transparent;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 44px rgba(231, 200, 114, 0.08);
+    animation-name: gt-rise;
+  }
+  .gt .gt-in { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding: 28px 22px 24px; }
+  .gt .gt-av { width: 84px; height: 84px; margin-bottom: 10px; }
+  .gt .gt-brand { font-size: 38px; }
+  .gt .gt-h { margin-top: 6px; font-size: 22px; }
+  .gt .gt-sub { margin-top: 6px; font-size: 14px; }
+  .gt .gt-card { margin-top: 12px; padding: 14px 14px 14px; border-radius: 20px; }
+  .gt .gt-ic { width: 44px; height: 44px; border-radius: 14px; }
+  .gt .gt-t { font-size: 17px; }
+  .gt .gt-d { margin-top: 8px; font-size: 13px; }
+  .gt .gt-btn { min-height: 50px; margin-top: 12px; font-size: 16px; border-radius: 16px; }
+  .gt .gt-lock { margin-top: 12px; padding: 16px; border-radius: 20px; }
+  .gt .gt-lk { width: 46px; height: 46px; }
+  .gt .gt-lt { font-size: 22px; }
+  .gt .gt-ld { font-size: 13.5px; }
+  .gt .gt-go { min-height: 50px; }
+}
+@media (min-width: 1024px) and (min-height: 760px) {
+  .gt-ov .gt { width: min(100%, 480px); }
 }
 
-/* ---------- Chhoti / landscape screen: kam jagah le ---------- */
-@media (max-height: 760px) {
-  .gt .gt-av { width: 64px; height: 64px; margin-bottom: 6px; }
+/* ---------- Chhoti height (landscape / chhoti window): kam jagah le ---------- */
+@media (max-height: 700px) {
+  .gt .gt-av { width: 52px; height: 52px; margin-bottom: 6px; }
+  .gt .gt-brand { font-size: 28px; }
 }
-@media (max-height: 620px) {
+@media (max-height: 560px) {
   .gt .gt-av,
   .gt .gt-sub { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gt-ov,
-  .gt-ov *,
-  .gt-ov *::before { animation: none !important; transition: none !important; }
+  .gt-ov * { animation: none !important; transition: none !important; }
 }
