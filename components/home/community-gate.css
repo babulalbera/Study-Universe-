@@ -1,6 +1,15 @@
-/* "Join Our Community" POPUP (CommunityGate.tsx).
-   Dark-brown + gold look. Sab rang .gt ke andar ke variables se aate hain,
-   isliye site ka theme badalne par bhi ye popup same dikhta hai. */
+/* "Join Our Community" POPUP v2 (CommunityGate.tsx)
+   Website jaisa: gehra hara-kala background, sunehri + emerald chamak, Krishna avatar.
+   Rang site ke theme (--gold, --em ...) se aate hain; na milen to neeche ke fallback rang lagte hain.
+   Phone par neeche se aati sheet, tablet/desktop par beech ka card. */
+
+@property --gt-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes gt-spin { to { --gt-a: 360deg; } }
+@keyframes gt-fade { from { opacity: 0; } }
+@keyframes gt-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
+@keyframes gt-sheet { from { opacity: 0; transform: translateY(44px); } }
+@keyframes gt-breathe { 50% { opacity: 0.55; transform: scale(1.08); } }
+@keyframes gt-sheen { to { background-position: 0 0; } }
 
 /* ---------- Peeche ka dhundhla parda ---------- */
 .gt-ov {
@@ -10,67 +19,110 @@
   display: grid;
   place-items: center;
   padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
-  background: rgba(5, 3, 3, 0.78);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(2, 6, 3, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   overscroll-behavior: contain;
   animation: gt-fade 0.3s ease-out;
 }
 .gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.22s ease-in; }
-@keyframes gt-fade { from { opacity: 0; } }
 
 /* ---------- Popup card ---------- */
 .gt-ov .gt {
-  --gt-bg: #150c0d;
-  --gt-card: #251a1c;
-  --gt-line: #5b3f2d;
-  --gt-gold: #f6d99b;
-  --gt-gold-d: #c9974d;
-  --gt-mute: #b9a898;
-  --gt-dim: #8f7a68;
-  --gt-green: #22c55e;
+  --g: var(--gold, #e7c872);
+  --g3: var(--gold3, #f6e2a6);
+  --g4: var(--gold4, #c9a24f);
+  --e: var(--em, #34d399);
+  --mute: #a9b8ae;
+  --dim: #7d8f84;
 
-  width: min(100%, 400px);
-  max-height: calc(100vh - 24px);
-  max-height: calc(100dvh - 24px);
-  overflow-y: auto;
-  padding: 22px 14px 16px;
+  position: relative;
+  width: min(100%, 420px);
   border-radius: 28px;
   text-align: center;
   color: #fff;
-  font-family: var(--font-serif), var(--font-deva), Georgia, serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  background: linear-gradient(170deg, #0e1c15, #040a07);
   background:
-    radial-gradient(120% 42% at 50% 0%, rgba(150, 128, 126, 0.42), rgba(150, 128, 126, 0) 72%),
-    var(--gt-bg);
-  border: 1px solid rgba(201, 151, 77, 0.3);
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 44px rgba(201, 151, 77, 0.1);
+    radial-gradient(90% 46% at 50% 0%, color-mix(in srgb, var(--g) 16%, transparent), transparent 72%),
+    linear-gradient(170deg, #0e1c15, #040a07);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(231, 200, 114, 0.14);
   animation: gt-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .gt-ov .gt:focus { outline: none; }
-@keyframes gt-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } }
 
-/* ---------- Upar ka hissa ---------- */
-.gt .gt-cap {
-  display: grid;
-  place-items: center;
-  width: 54px;
-  height: 54px;
-  margin: 0 auto 10px;
-  border-radius: 50%;
-  color: var(--gt-gold);
-  background: rgba(160, 118, 64, 0.28);
-  border: 1px solid rgba(246, 217, 155, 0.2);
-  box-shadow: 0 0 26px rgba(201, 151, 77, 0.22);
+/* Website ke hero jaisi ghoomti sunehri-hari border */
+.gt-ov .gt::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--gt-a), transparent 0deg, var(--e) 16deg, var(--g) 30deg, var(--g3) 42deg, var(--g) 54deg, var(--e) 68deg, transparent 86deg, transparent 180deg, var(--e) 196deg, var(--g4) 210deg, var(--g3) 222deg, var(--g4) 234deg, var(--e) 248deg, transparent 266deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: gt-spin 5s linear infinite;
 }
 
-/* Premium touch: naam par ek baar sunehri chamak guzarti hai */
+/* Andar ka hissa: chhoti screen par yahin scroll hota hai */
+.gt .gt-in {
+  box-sizing: border-box;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: 24px 16px 18px;
+  border-radius: inherit;
+  scrollbar-width: none;
+}
+.gt .gt-in::-webkit-scrollbar { display: none; }
+
+/* ---------- Krishna avatar ---------- */
+.gt .gt-av { position: relative; width: 84px; height: 84px; margin: 0 auto 10px; }
+.gt .gt-aura {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(231, 200, 114, 0.4), transparent 68%);
+  filter: blur(6px);
+  animation: gt-breathe 4s ease-in-out infinite;
+}
+.gt .gt-ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from var(--gt-a), var(--g), transparent 30%, var(--e) 55%, transparent 80%, var(--g));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: gt-spin 6s linear infinite;
+}
+.gt .gt-pic {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 28%;
+  border: 2px solid #050c08;
+  background: #0c1a13;
+}
+
+/* ---------- Heading ---------- */
+.gt .gt-eb { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; letter-spacing: 0.1em; color: var(--g); opacity: 0.9; }
 .gt .gt-brand {
-  margin: 0;
-  font-size: clamp(28px, 8vw, 36px);
+  margin: 4px 0 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(30px, 8.6vw, 38px);
   font-weight: 600;
   line-height: 1.1;
-  letter-spacing: 0.01em;
-  background: linear-gradient(100deg, var(--gt-gold) 0 40%, #fff6dc 50%, var(--gt-gold) 60% 100%);
+  background: linear-gradient(100deg, var(--g3) 0 40%, #fffaf0 50%, var(--g3) 60%, var(--g) 100%);
   background-size: 250% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
@@ -79,59 +131,56 @@
   -webkit-text-fill-color: transparent;
   animation: gt-sheen 2.4s ease-out 0.5s 1 forwards;
 }
-@keyframes gt-sheen { to { background-position: 0 0; } }
-
-.gt .gt-h { margin: 8px 0 0; font-size: clamp(20px, 5.6vw, 24px); font-weight: 700; line-height: 1.2; color: #fff; }
-.gt .gt-sub { margin: 6px 0 0; font-family: var(--font-deva), sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--gt-mute); }
-.gt .gt-rule { height: 1px; margin: 14px 6px 2px; border: 0; background: linear-gradient(90deg, transparent, rgba(201, 151, 77, 0.55), transparent); }
+.gt .gt-h { margin: 6px 0 0; font-size: clamp(19px, 5.4vw, 22px); font-weight: 600; line-height: 1.2; color: #fff; }
+.gt .gt-sub { margin: 6px 0 2px; font-family: var(--font-deva), sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--mute); }
 
 /* ---------- YouTube / Telegram cards ---------- */
 .gt .gt-card {
   margin-top: 10px;
-  padding: 12px 14px 14px;
+  padding: 12px;
   text-align: left;
   border-radius: 20px;
-  background: var(--gt-card);
-  border: 1px solid var(--gt-line);
+  background: linear-gradient(160deg, #10201a, #0a1410);
+  border: 1px solid rgba(231, 200, 114, 0.2);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
-.gt .gt-yt { --acc: #ff5a52; --btn: #b92b2b; }
-.gt .gt-tg { --acc: #3fb0f5; --btn: #147fb8; }
-.gt .gt-card.is-done { border-color: var(--gt-gold-d); box-shadow: 0 0 22px rgba(201, 151, 77, 0.14); }
+.gt .gt-yt { --acc: #ff6b61; --btn1: #d63a3a; --btn2: #b42323; }
+.gt .gt-tg { --acc: #4cb8f5; --btn1: #1a8fcb; --btn2: #0e74a8; }
+.gt .gt-card.is-done { border-color: rgba(231, 200, 114, 0.65); box-shadow: 0 0 24px rgba(231, 200, 114, 0.12); }
 
-.gt .gt-row { display: flex; align-items: center; gap: 10px; }
-.gt .gt-ic { display: grid; place-items: center; flex: none; color: var(--acc); }
-.gt .gt-t { flex: 1; min-width: 0; margin: 0; font-size: 17px; font-weight: 700; line-height: 1.2; color: #fff; }
-.gt .gt-pill {
+.gt .gt-row { display: flex; align-items: center; gap: 12px; }
+.gt .gt-ic {
+  display: grid;
+  place-items: center;
   flex: none;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gt-green);
-  background: rgba(34, 197, 94, 0.12);
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: var(--acc);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.gt .gt-pill-ok { color: var(--gt-gold); background: rgba(246, 217, 155, 0.12); }
-.gt .gt-d { margin: 6px 0 10px; font-size: 13px; line-height: 1.45; color: var(--gt-mute); }
+.gt .gt-tx { flex: 1; min-width: 0; }
+.gt .gt-t { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.2; color: #fff; }
+.gt .gt-d { margin: 3px 0 0; font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+.gt .gt-pill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+.gt .gt-pill-ok { color: var(--g); background: rgba(231, 200, 114, 0.14); }
 
 .gt .gt-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 46px;
+  margin-top: 10px;
   padding: 0 16px;
   border-radius: 14px;
   font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font-weight: 600;
   text-decoration: none;
   color: #fff;
-  background: var(--btn);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--btn1), var(--btn2));
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
   transition: filter 0.2s, transform 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
@@ -140,7 +189,7 @@
 .gt .gt-card.is-done .gt-btn { color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1px var(--acc); }
 .gt .gt-btn:focus-visible,
 .gt .gt-next:focus-visible,
-.gt .gt-go:focus-visible { outline: 2px solid var(--gt-gold); outline-offset: 3px; }
+.gt .gt-go:focus-visible { outline: 2px solid var(--g); outline-offset: 3px; }
 
 /* ---------- Unlock box ---------- */
 .gt .gt-lock {
@@ -149,26 +198,26 @@
   align-items: center;
   gap: 4px;
   margin-top: 10px;
-  padding: 14px 14px 12px;
+  padding: 14px;
   border-radius: 20px;
-  border: 1px solid rgba(201, 151, 77, 0.7);
-  background: rgba(246, 217, 155, 0.02);
+  border: 1px solid rgba(231, 200, 114, 0.45);
+  background: rgba(231, 200, 114, 0.03);
   transition: background 0.4s, border-color 0.4s;
 }
-.gt .gt-lk { display: grid; color: var(--gt-gold); }
-.gt .gt-lt { margin: 2px 0 0; font-size: 19px; font-weight: 500; line-height: 1.2; color: var(--gt-gold); }
-.gt .gt-ld { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 13.5px; line-height: 1.5; color: var(--gt-mute); }
-.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; color: var(--gt-gold); }
+.gt .gt-lk { display: grid; color: var(--g); }
+.gt .gt-lt { margin: 2px 0 0; font-family: var(--font-serif), Georgia, serif; font-size: 23px; font-weight: 600; line-height: 1.2; color: var(--g); }
+.gt .gt-ld { margin: 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
+.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; color: var(--g); }
 
-.gt .gt-dots { display: flex; gap: 8px; margin-top: 6px; }
-.gt .gt-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(246, 217, 155, 0.2); transition: background 0.3s, box-shadow 0.3s; }
-.gt .gt-dots i.on { background: var(--gt-gold); box-shadow: 0 0 10px rgba(246, 217, 155, 0.7); }
+.gt .gt-bar { display: flex; gap: 6px; margin-top: 6px; }
+.gt .gt-bar i { width: 34px; height: 4px; border-radius: 2px; background: rgba(231, 200, 114, 0.2); transition: background 0.3s, box-shadow 0.3s; }
+.gt .gt-bar i.on { background: var(--g); box-shadow: 0 0 8px rgba(231, 200, 114, 0.6); }
 
 /* Dono ho gaye: box sunehra, ek baar glow ki lehar */
-.gt .gt-lock.is-open { border-color: var(--gt-gold); background: rgba(246, 217, 155, 0.07); animation: gt-open 1s ease-out 1; }
+.gt .gt-lock.is-open { border-color: var(--g); background: rgba(231, 200, 114, 0.08); animation: gt-open 1s ease-out 1; }
 @keyframes gt-open {
-  0% { box-shadow: 0 0 0 0 rgba(246, 217, 155, 0.55); }
-  100% { box-shadow: 0 0 0 22px rgba(246, 217, 155, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(231, 200, 114, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(231, 200, 114, 0); }
 }
 /* Pehle join kiye bina arrow dabaya: box hilta hai */
 .gt .gt-lock.is-shake { animation: gt-shake 0.45s; }
@@ -178,42 +227,37 @@
 }
 
 /* ---------- Neeche ka hissa ---------- */
-.gt .gt-foot { margin: 14px 0 0; font-size: 11.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gt-dim); }
+.gt .gt-foot { margin: 14px 0 0; font-size: 11px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
 .gt .gt-next {
   display: grid;
   place-items: center;
   width: 46px;
   height: 46px;
-  margin: 10px auto 0;
+  margin: 12px auto 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #111;
-  background: #f4f1ee;
-  opacity: 0.8;
+  color: #0b1410;
+  background: #f2efe9;
   cursor: pointer;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
 .gt .gt-next:active { transform: scale(0.94); }
-
-/* Unlock hone par arrow ki jagah sunehra "Continue" button */
 .gt .gt-go {
   display: block;
-  min-height: 46px;
-  margin: 10px auto 0;
-  padding: 0 34px;
+  min-height: 48px;
+  margin: 12px auto 0;
+  padding: 0 44px;
   border: 0;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 15.5px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #2a1a0a;
-  background: linear-gradient(135deg, #fbe7b4, #e3b56a);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 22px rgba(246, 217, 155, 0.3);
+  color: #241a05;
+  background: linear-gradient(135deg, #f6e2a6, #dcae5c);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5), 0 0 24px rgba(231, 200, 114, 0.3);
   cursor: pointer;
   transition: filter 0.2s, transform 0.2s;
   -webkit-tap-highlight-color: transparent;
@@ -221,14 +265,26 @@
 .gt .gt-go:hover { filter: brightness(1.06); }
 .gt .gt-go:active { transform: scale(0.97); }
 
-/* Chhoti screen: kam jagah le, scroll na karna pade */
-@media (max-height: 680px) {
-  .gt-ov .gt { padding-top: 16px; }
-  .gt .gt-cap,
+/* ---------- Phone: neeche se aati sheet ---------- */
+@media (max-width: 559px) {
+  .gt-ov { place-items: end center; padding: 0; }
+  .gt-ov .gt { width: 100%; border-radius: 28px 28px 0 0; animation-name: gt-sheet; }
+  .gt .gt-in { max-height: 94vh; max-height: 94dvh; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- Chhoti / landscape screen: kam jagah le ---------- */
+@media (max-height: 760px) {
+  .gt .gt-av { width: 64px; height: 64px; margin-bottom: 6px; }
+  .gt .gt-eb,
   .gt .gt-foot { display: none; }
+}
+@media (max-height: 620px) {
+  .gt .gt-av,
+  .gt .gt-sub { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .gt-ov,
-  .gt-ov * { animation: none !important; transition: none !important; }
+  .gt-ov *,
+  .gt-ov *::before { animation: none !important; transition: none !important; }
 }
