@@ -1,41 +1,48 @@
-/* "Join Our Community" POPUP v5 (CommunityGate.tsx)
-   - Blink fix: popup khulte hi peeche ka page chhup jata hai (html.gt-open), parda poora gehra hai, blur nahi.
-   - Website jaisi ghoomti sunehri-hari glow line wapas (card ki border + Krishna ki ring).
-   - Phone (560px se chhota): neeche se aati sheet, chhote size ke saath taaki scroll na karna pade.
+/* "Join Our Community" POPUP v6 (CommunityGate.tsx)
+   - Phone: beech mein tairta POORA box (chaaron kone gol, chaaron taraf khali jagah, thoda chhota size).
    - Tablet / PC / desktop: beech ka card, bade size ke saath.
+   - Popup khulte hi peeche ka bhaari page chhup jata hai (html.gt-open) -> blink nahi.
    - Rang site ke theme (--gold, --em ...) se aate hain; na milen to fallback rang lagte hain. */
 
 @property --gt-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 @keyframes gt-spin { to { --gt-a: 360deg; } }
-@keyframes gt-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
-@keyframes gt-sheet { from { opacity: 0; transform: translateY(40px); } }
+@keyframes gt-rise { from { opacity: 0; transform: translateY(16px) scale(0.97); } }
 @keyframes gt-open {
   0% { box-shadow: 0 0 0 0 rgba(231, 200, 114, 0.5); }
   100% { box-shadow: 0 0 0 20px rgba(231, 200, 114, 0); }
 }
 
-/* ---------- Peeche ka parda (blur nahi: wahi flicker karta tha) ---------- */
+/* ---------- Peeche ka background: gehra hara + sunehri chamak + chhote sitare (sab sthir) ---------- */
 .gt-ov {
   position: fixed;
   inset: 0;
   z-index: 10000;
   display: grid;
-  place-items: end center;
-  padding: 0;
+  place-items: center;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   background:
-    radial-gradient(70% 40% at 50% 28%, rgba(231, 200, 114, 0.1), transparent 72%),
-    radial-gradient(60% 40% at 15% 95%, rgba(52, 211, 153, 0.1), transparent 70%),
-    #030806;
+    radial-gradient(1.5px 1.5px at 12% 16%, rgba(246, 226, 166, 0.9) 50%, transparent 51%),
+    radial-gradient(2px 2px at 84% 10%, rgba(246, 226, 166, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 93% 38%, rgba(246, 226, 166, 0.7) 50%, transparent 51%),
+    radial-gradient(2px 2px at 6% 50%, rgba(246, 226, 166, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 90% 68%, rgba(246, 226, 166, 0.8) 50%, transparent 51%),
+    radial-gradient(2px 2px at 16% 86%, rgba(246, 226, 166, 0.8) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 68% 93%, rgba(246, 226, 166, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 42% 5%, rgba(246, 226, 166, 0.7) 50%, transparent 51%),
+    radial-gradient(85% 55% at 50% 0%, rgba(231, 200, 114, 0.17), transparent 70%),
+    radial-gradient(75% 50% at 100% 100%, rgba(52, 211, 153, 0.17), transparent 70%),
+    radial-gradient(60% 40% at 0% 72%, rgba(231, 200, 114, 0.08), transparent 70%),
+    linear-gradient(180deg, #08201a, #030a07 60%, #020604);
   overscroll-behavior: contain;
 }
+.gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in; }
 
 /* Popup khula: peeche ka bhaari page (aurora, kan, grain) chhupao + scroll band */
 html.gt-open,
 html.gt-open body { overflow: hidden; }
 html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
-.gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in; }
 
-/* ---------- Popup (phone: neeche ki sheet) ---------- */
+/* ---------- Popup box (phone: chhota, poora, beech mein) ---------- */
 .gt-ov .gt {
   --g: var(--gold, #e7c872);
   --g3: var(--gold3, #f6e2a6);
@@ -45,18 +52,18 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
   --gt-a: 0deg;
 
   position: relative;
-  width: 100%;
-  border-radius: 26px 26px 0 0;
+  width: min(100%, 372px);
+  border-radius: 26px;
   text-align: center;
   color: #fff;
   font-family: var(--font-outfit), system-ui, sans-serif;
   border: 1px solid transparent;
-  border-bottom: 0;
   background:
-    linear-gradient(170deg, #0e1c15, #040a07) padding-box,
+    radial-gradient(90% 38% at 50% 0%, rgba(231, 200, 114, 0.12), transparent 72%) padding-box,
+    linear-gradient(170deg, #0f1f17, #050b08) padding-box,
     linear-gradient(160deg, rgba(231, 200, 114, 0.8), rgba(231, 200, 114, 0.18) 38%, rgba(52, 211, 153, 0.4) 72%, rgba(231, 200, 114, 0.6)) border-box;
-  box-shadow: 0 -18px 60px rgba(0, 0, 0, 0.6);
-  animation: gt-sheet 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(231, 200, 114, 0.08);
+  animation: gt-rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .gt-ov .gt:focus { outline: none; }
 
@@ -79,25 +86,26 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 /* Andar ka hissa (zarurat par yahin scroll hota hai) */
 .gt .gt-in {
   box-sizing: border-box;
-  max-height: 94vh;
-  max-height: 94dvh;
+  max-height: calc(100vh - 28px);
+  max-height: calc(100dvh - 28px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 14px calc(20px + env(safe-area-inset-bottom));
+  padding: 16px 13px 14px;
+  border-radius: inherit;
   scrollbar-width: none;
 }
 .gt .gt-in::-webkit-scrollbar { display: none; }
 
-/* ---------- Krishna avatar (sunehri-hari ring, sthir) ---------- */
+/* ---------- Krishna avatar (ghoomti sunehri-hari ring) ---------- */
 .gt .gt-av {
   box-sizing: border-box;
-  width: 60px;
-  height: 60px;
-  margin: 0 auto 8px;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 6px;
   padding: 3px;
   border-radius: 50%;
   background: conic-gradient(from var(--gt-a), #e7c872, #34d399 30%, #f6e2a6 55%, #c9a24f 80%, #e7c872);
-  box-shadow: 0 0 30px rgba(231, 200, 114, 0.3);
+  box-shadow: 0 0 26px rgba(231, 200, 114, 0.3);
   animation: gt-spin 6s linear infinite;
 }
 .gt .gt-pic {
@@ -116,58 +124,58 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 .gt .gt-brand {
   margin: 0;
   font-family: var(--font-serif), Georgia, serif;
-  font-size: 30px;
+  font-size: 27px;
   font-weight: 600;
   line-height: 1.15;
   color: var(--g3);
   text-shadow: 0 2px 20px rgba(231, 200, 114, 0.35);
 }
-.gt .gt-h { margin: 4px 0 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25; color: #fff; }
-.gt .gt-sub { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
+.gt .gt-h { margin: 3px 0 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 17.5px; font-weight: 600; line-height: 1.25; color: #fff; }
+.gt .gt-sub { margin: 3px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; line-height: 1.5; color: var(--mute); }
 
 /* ---------- YouTube / Telegram cards ---------- */
 .gt .gt-card {
-  margin-top: 10px;
-  padding: 10px 12px 12px;
+  margin-top: 9px;
+  padding: 9px 11px 11px;
   text-align: left;
-  border-radius: 18px;
-  background: linear-gradient(160deg, #10201a, #0a1410);
+  border-radius: 17px;
+  background: linear-gradient(160deg, #11231b, #0a1410);
   border: 1px solid rgba(231, 200, 114, 0.2);
 }
 .gt .gt-yt { --acc: #ff6b61; --b1: #d73535; --b2: #a31c20; --glow: rgba(215, 53, 53, 0.35); }
 .gt .gt-tg { --acc: #4cb8f5; --b1: #167bb5; --b2: #0e5f94; --glow: rgba(22, 123, 181, 0.4); }
 .gt .gt-card.is-done { border-color: rgba(231, 200, 114, 0.6); }
 
-.gt .gt-row { display: flex; align-items: center; gap: 10px; }
+.gt .gt-row { display: flex; align-items: center; gap: 9px; }
 .gt .gt-ic {
   display: grid;
   place-items: center;
   flex: none;
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
   color: var(--acc);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
-.gt .gt-t { flex: 1; min-width: 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 15.5px; font-weight: 600; line-height: 1.2; color: #fff; }
-.gt .gt-pill { flex: none; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 500; color: #4ade80; background: rgba(74, 222, 128, 0.12); }
+.gt .gt-t { flex: 1; min-width: 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 14.5px; font-weight: 600; line-height: 1.2; color: #fff; }
+.gt .gt-pill { flex: none; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; color: #4ade80; background: rgba(74, 222, 128, 0.12); }
 .gt .gt-pill-ok { color: var(--g); background: rgba(231, 200, 114, 0.14); }
-.gt .gt-d { margin: 7px 0 0; font-size: 12px; line-height: 1.4; color: var(--mute); }
+.gt .gt-d { margin: 6px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--mute); }
 
 /* ---------- Join / Subscribe button ---------- */
 .gt .gt-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 46px;
-  margin-top: 10px;
-  padding: 0 14px;
-  border-radius: 14px;
-  font-size: 15px;
+  min-height: 42px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border-radius: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.01em;
   text-decoration: none;
@@ -177,7 +185,7 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
   transition: transform 0.15s, filter 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.gt .gt-chip { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+.gt .gt-chip { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
 .gt .gt-btn:hover { filter: brightness(1.08); }
 .gt .gt-btn:active { transform: scale(0.98); }
 .gt .gt-card.is-done .gt-btn { color: var(--acc); background: transparent; box-shadow: inset 0 0 0 1px var(--acc); }
@@ -190,39 +198,39 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 0 12px;
-  margin-top: 10px;
-  padding: 12px;
+  gap: 0 11px;
+  margin-top: 9px;
+  padding: 10px 11px;
   text-align: left;
-  border-radius: 18px;
+  border-radius: 17px;
   border: 1px solid rgba(231, 200, 114, 0.4);
   background: rgba(231, 200, 114, 0.03);
 }
 .gt .gt-lk {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   color: var(--g);
   background: rgba(231, 200, 114, 0.1);
   border: 1px solid rgba(231, 200, 114, 0.35);
 }
-.gt .gt-lt { font-family: var(--font-serif), Georgia, serif; font-size: 20px; font-weight: 600; line-height: 1.15; color: var(--g); }
-.gt .gt-ld { margin: 2px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12.5px; line-height: 1.45; color: var(--mute); }
-.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12px; color: var(--g); }
+.gt .gt-lt { font-family: var(--font-serif), Georgia, serif; font-size: 18px; font-weight: 600; line-height: 1.15; color: var(--g); }
+.gt .gt-ld { margin: 2px 0 0; font-family: var(--font-deva), sans-serif; font-size: 12px; line-height: 1.45; color: var(--mute); }
+.gt .gt-note { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 11.5px; color: var(--g); }
 
 /* Dono ho gaye: box sunehra, ek baar glow ki lehar */
 .gt .gt-lock.is-open { border-color: var(--g); background: rgba(231, 200, 114, 0.08); animation: gt-open 0.9s ease-out 1; }
 .gt .gt-go {
   grid-column: 1 / -1;
-  min-height: 48px;
-  margin-top: 12px;
+  min-height: 44px;
+  margin-top: 10px;
   padding: 0 24px;
   border: 0;
-  border-radius: 14px;
+  border-radius: 13px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: #241a05;
   background: linear-gradient(135deg, #f6e2a6, #dcae5c);
@@ -234,31 +242,28 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 .gt .gt-go:hover { filter: brightness(1.06); }
 .gt .gt-go:active { transform: scale(0.98); }
 
-/* ---------- Tablet / PC / desktop: beech ka card, bade size ---------- */
+/* ---------- Tablet / PC / desktop: bada card ---------- */
 @media (min-width: 560px) {
-  .gt-ov { place-items: center; padding: 24px; }
-  .gt-ov .gt {
-    width: min(100%, 440px);
-    border-radius: 28px;
-    border-bottom: 1px solid transparent;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 44px rgba(231, 200, 114, 0.08);
-    animation-name: gt-rise;
-  }
+  .gt-ov { padding: 24px; }
+  .gt-ov .gt { width: min(100%, 440px); border-radius: 28px; }
   .gt .gt-in { max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding: 28px 22px 24px; }
   .gt .gt-av { width: 84px; height: 84px; margin-bottom: 10px; }
   .gt .gt-brand { font-size: 38px; }
   .gt .gt-h { margin-top: 6px; font-size: 22px; }
   .gt .gt-sub { margin-top: 6px; font-size: 14px; }
-  .gt .gt-card { margin-top: 12px; padding: 14px 14px 14px; border-radius: 20px; }
+  .gt .gt-card { margin-top: 12px; padding: 14px; border-radius: 20px; }
+  .gt .gt-row { gap: 12px; }
   .gt .gt-ic { width: 44px; height: 44px; border-radius: 14px; }
   .gt .gt-t { font-size: 17px; }
+  .gt .gt-pill { padding: 4px 10px; font-size: 11.5px; }
   .gt .gt-d { margin-top: 8px; font-size: 13px; }
   .gt .gt-btn { min-height: 50px; margin-top: 12px; font-size: 16px; border-radius: 16px; }
-  .gt .gt-lock { margin-top: 12px; padding: 16px; border-radius: 20px; }
+  .gt .gt-chip { width: 24px; height: 24px; }
+  .gt .gt-lock { margin-top: 12px; padding: 16px; gap: 0 12px; border-radius: 20px; }
   .gt .gt-lk { width: 46px; height: 46px; }
   .gt .gt-lt { font-size: 22px; }
   .gt .gt-ld { font-size: 13.5px; }
-  .gt .gt-go { min-height: 50px; }
+  .gt .gt-go { min-height: 50px; margin-top: 12px; font-size: 16px; border-radius: 16px; }
 }
 @media (min-width: 1024px) and (min-height: 760px) {
   .gt-ov .gt { width: min(100%, 480px); }
@@ -266,8 +271,8 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 
 /* ---------- Chhoti height (landscape / chhoti window): kam jagah le ---------- */
 @media (max-height: 700px) {
-  .gt .gt-av { width: 52px; height: 52px; margin-bottom: 6px; }
-  .gt .gt-brand { font-size: 28px; }
+  .gt .gt-av { width: 48px; height: 48px; margin-bottom: 5px; }
+  .gt .gt-brand { font-size: 25px; }
 }
 @media (max-height: 560px) {
   .gt .gt-av,
@@ -276,5 +281,6 @@ html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .gt-ov,
-  .gt-ov * { animation: none !important; transition: none !important; }
+  .gt-ov *,
+  .gt-ov *::before { animation: none !important; transition: none !important; }
 }
