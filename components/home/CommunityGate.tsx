@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 import type { SocialLinkData } from "@/features/home/data";
 import "./community-gate.css";
 
-// Website khulte hi "Join Our Community" popup aata hai. YouTube + Telegram dono ho jaye to popup band,
-// aur uske baad kabhi dobara nahi aata.
+// "Join Our Community" popup tab aata hai jab user website ka koi bhi feature use kare
+// (Home ko chhodkar koi bhi page: courses, books, mock tests, tasks ...). Home par popup nahi aata.
+// YouTube + Telegram dono ho jaye to Continue se band, aur uske baad kabhi dobara nahi aata.
 // YouTube link yahin set hai (neeche YT_URL). Telegram link Admin panel ke social_links se aata hai (key: tg).
 // NOTE: ye bharose par chalta hai — link khulte hi "done" maan lete hain. Asli join/subscribe ki jaanch nahi hoti.
 // Blink fix: popup khulte hi peeche ka pura page (aurora, kan, grain) chhupa dete hain (html.gt-open),
@@ -19,9 +20,9 @@ type Key = "yt" | "tg";
 type Done = Record<Key, boolean>;
 const NONE: Done = { yt: false, tg: false };
 
-// In pages par popup nahi aata (login, admin, legal)
-const SKIP = ["/admin", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/privacy", "/terms"];
-const skipPath = (p: string) => SKIP.some((s) => p === s || p.startsWith(s + "/"));
+// In pages par popup nahi aata: Home, login, admin, legal. Baaki har page ek "feature" maana jata hai.
+const EXEMPT = ["/admin", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/privacy", "/terms", "/about", "/contact"];
+const exemptPath = (p: string) => p === "/" || EXEMPT.some((s) => p === s || p.startsWith(s + "/"));
 
 const load = (): Done => {
   try {
@@ -58,20 +59,29 @@ const CHANNELS: { key: Key; title: string; desc: string; cta: string; ctaDone: s
 export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
   const path = usePathname() || "/";
   const [done, setDone] = useState<Done>(NONE);
-  const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [bot, setBot] = useState(false);
+  const [hold, setHold] = useState(false); // popup dikhne ke baad Continue dabane tak khula rakhta hai
   const [closing, setClosing] = useState(false);
   const [note, setNote] = useState("");
   const box = useRef<HTMLDivElement>(null);
 
-  // Website khulte hi: dono ho chuke hain to kuch nahi, warna popup kholo (search bots ko nahi dikhate)
+  // Phone/browser ki saved halat padho (search bots ko popup nahi dikhate)
   useEffect(() => {
-    const d = load();
-    setDone(d);
-    const bot = /bot|crawl|spider|slurp|lighthouse|pagespeed/i.test(navigator.userAgent);
-    if (!(d.yt && d.tg) && !bot) setOpen(true);
+    setDone(load());
+    setBot(/bot|crawl|spider|slurp|lighthouse|pagespeed/i.test(navigator.userAgent));
+    setReady(true);
   }, []);
 
-  const show = open && !skipPath(path);
+  const unlocked = done.yt && done.tg;
+  // Feature page par hain aur dono channel baaki hain -> popup. Unlock ke baad Continue tak khula rahta hai.
+  const eligible = ready && !bot && !exemptPath(path);
+  const show = eligible && (!unlocked || hold);
+
+  useEffect(() => {
+    if (eligible && !unlocked) setHold(true);
+    else if (!eligible && unlocked) setHold(false);
+  }, [eligible, unlocked]);
 
   // Popup khula ho to peeche ka page chhup jaye aur scroll na ho (CSS: html.gt-open)
   useEffect(() => {
@@ -82,12 +92,10 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
     return () => root.classList.remove("gt-open");
   }, [show]);
 
-  const unlocked = done.yt && done.tg;
-
   const close = () => {
     document.documentElement.classList.remove("gt-open");
     setClosing(true);
-    window.setTimeout(() => { setOpen(false); setClosing(false); }, 220);
+    window.setTimeout(() => { setHold(false); setClosing(false); }, 220);
   };
 
   const mark = (k: Key, href: string | null) => (e: MouseEvent) => {
