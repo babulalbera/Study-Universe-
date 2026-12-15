@@ -9,7 +9,8 @@ import "./community-gate.css";
 // aur uske baad kabhi dobara nahi aata.
 // YouTube link yahin set hai (neeche YT_URL). Telegram link Admin panel ke social_links se aata hai (key: tg).
 // NOTE: ye bharose par chalta hai — link khulte hi "done" maan lete hain. Asli join/subscribe ki jaanch nahi hoti.
-// Popup mein koi chalti-rehne wali animation nahi (blink/flicker se bachne ke liye): sirf khulte waqt ek baar.
+// Blink fix: popup khulte hi peeche ka pura page (aurora, kan, grain) chhupa dete hain (html.gt-open),
+// kyunki wahi bhaari animations mobile par popup ko jhapkaati thi.
 
 const YT_URL = "https://youtube.com/@tejalwarrior?si=zylX-EjorxYRwdmu&sub_confirmation=1";
 
@@ -72,18 +73,19 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
 
   const show = open && !skipPath(path);
 
-  // Popup khula ho to peeche ka page scroll na ho
+  // Popup khula ho to peeche ka page chhup jaye aur scroll na ho (CSS: html.gt-open)
   useEffect(() => {
     if (!show) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const root = document.documentElement;
+    root.classList.add("gt-open");
     box.current?.focus({ preventScroll: true });
-    return () => { document.body.style.overflow = prev; };
+    return () => root.classList.remove("gt-open");
   }, [show]);
 
   const unlocked = done.yt && done.tg;
 
   const close = () => {
+    document.documentElement.classList.remove("gt-open");
     setClosing(true);
     window.setTimeout(() => { setOpen(false); setClosing(false); }, 220);
   };

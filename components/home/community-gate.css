@@ -1,10 +1,12 @@
-/* "Join Our Community" POPUP v4 (CommunityGate.tsx)
-   - Blink hatane ke liye: blur-parda, ghoomti border aur chamakti ring hata di. Sirf khulte waqt ek baar animation.
+/* "Join Our Community" POPUP v5 (CommunityGate.tsx)
+   - Blink fix: popup khulte hi peeche ka page chhup jata hai (html.gt-open), parda poora gehra hai, blur nahi.
+   - Website jaisi ghoomti sunehri-hari glow line wapas (card ki border + Krishna ki ring).
    - Phone (560px se chhota): neeche se aati sheet, chhote size ke saath taaki scroll na karna pade.
    - Tablet / PC / desktop: beech ka card, bade size ke saath.
    - Rang site ke theme (--gold, --em ...) se aate hain; na milen to fallback rang lagte hain. */
 
-@keyframes gt-fade { from { opacity: 0; } }
+@property --gt-a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes gt-spin { to { --gt-a: 360deg; } }
 @keyframes gt-rise { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 @keyframes gt-sheet { from { opacity: 0; transform: translateY(40px); } }
 @keyframes gt-open {
@@ -20,10 +22,17 @@
   display: grid;
   place-items: end center;
   padding: 0;
-  background: rgba(2, 6, 3, 0.88);
+  background:
+    radial-gradient(70% 40% at 50% 28%, rgba(231, 200, 114, 0.1), transparent 72%),
+    radial-gradient(60% 40% at 15% 95%, rgba(52, 211, 153, 0.1), transparent 70%),
+    #030806;
   overscroll-behavior: contain;
-  animation: gt-fade 0.25s ease-out;
 }
+
+/* Popup khula: peeche ka bhaari page (aurora, kan, grain) chhupao + scroll band */
+html.gt-open,
+html.gt-open body { overflow: hidden; }
+html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 .gt-ov.is-out { opacity: 0; pointer-events: none; transition: opacity 0.2s ease-in; }
 
 /* ---------- Popup (phone: neeche ki sheet) ---------- */
@@ -33,6 +42,7 @@
   --g4: var(--gold4, #c9a24f);
   --e: var(--em, #34d399);
   --mute: #a9b8ae;
+  --gt-a: 0deg;
 
   position: relative;
   width: 100%;
@@ -49,6 +59,22 @@
   animation: gt-sheet 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .gt-ov .gt:focus { outline: none; }
+
+/* Website ke hero jaisi ghoomti sunehri-hari glow line */
+.gt-ov .gt::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--gt-a), transparent 0deg, var(--e) 16deg, var(--g) 30deg, var(--g3) 42deg, var(--g) 54deg, var(--e) 68deg, transparent 86deg, transparent 180deg, var(--e) 196deg, var(--g4) 210deg, var(--g3) 222deg, var(--g4) 234deg, var(--e) 248deg, transparent 266deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: gt-spin 5s linear infinite;
+}
 
 /* Andar ka hissa (zarurat par yahin scroll hota hai) */
 .gt .gt-in {
@@ -70,8 +96,9 @@
   margin: 0 auto 8px;
   padding: 3px;
   border-radius: 50%;
-  background: conic-gradient(from 210deg, #e7c872, #34d399, #f6e2a6, #c9a24f, #e7c872);
+  background: conic-gradient(from var(--gt-a), #e7c872, #34d399 30%, #f6e2a6 55%, #c9a24f 80%, #e7c872);
   box-shadow: 0 0 30px rgba(231, 200, 114, 0.3);
+  animation: gt-spin 6s linear infinite;
 }
 .gt .gt-pic {
   display: block;
@@ -92,11 +119,8 @@
   font-size: 30px;
   font-weight: 600;
   line-height: 1.15;
-  color: var(--g);
-  background: linear-gradient(100deg, var(--g3), var(--g) 55%, var(--g4));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--g3);
+  text-shadow: 0 2px 20px rgba(231, 200, 114, 0.35);
 }
 .gt .gt-h { margin: 4px 0 0; font-family: var(--font-outfit), system-ui, sans-serif; font-size: 19px; font-weight: 600; line-height: 1.25; color: #fff; }
 .gt .gt-sub { margin: 4px 0 0; font-family: var(--font-deva), sans-serif; font-size: 13px; line-height: 1.5; color: var(--mute); }
