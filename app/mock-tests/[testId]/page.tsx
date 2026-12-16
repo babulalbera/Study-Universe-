@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Test दीजिए" };
 export default async function TestPage({ params }: { params: Promise<{ testId: string }> }) {
   const { testId } = await params;
   const user = await getUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(`/mock-tests/${testId}`)}`);
+  if (!user) redirect("/mock-tests");
 
   const test = await getTest(testId);
   if (!test) notFound();

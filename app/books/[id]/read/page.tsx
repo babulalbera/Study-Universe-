@@ -13,11 +13,11 @@ import type { Book } from "@/types/database";
 export const metadata: Metadata = { title: "Book पढ़ो" };
 export const dynamic = "force-dynamic";
 
-// Book isi website ke andar khulti hai. Login zaroori.
+// Book isi website ke andar khulti hai. Guest/Google session zaroori.
 export default async function ReadBookPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await getUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(`/books/${id}/read`)}`);
+  if (!user) redirect("/books");
 
   const supabase = await createClient();
   // select("*") taaki migration 012 se pehle bhi page na toote

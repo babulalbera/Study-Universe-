@@ -9,7 +9,7 @@ export async function startTest(formData: FormData) {
   const testId = String(formData.get("test_id") ?? "");
   if (!UUID.test(testId)) redirect("/mock-tests");
   const user = await getUser();
-  if (!user) redirect(`/login?next=${encodeURIComponent(`/mock-tests/${testId}`)}`);
+  if (!user) redirect("/mock-tests");
   const supabase = await createClient();
   const { error } = await supabase.rpc("start_attempt", { p_test_id: testId });
   if (error) redirect("/mock-tests");

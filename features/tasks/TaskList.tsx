@@ -29,7 +29,7 @@ export default function TaskList({ tasks, doneIds, loggedIn }: { tasks: Task[]; 
     <>
       <div className="glass su-stat"><b>{count}/{tasks.length}</b><span>Task पूरे • {pct}%</span></div>
       {!loggedIn && (
-        <p className="su-muted">Complete मार्क करने के लिए <Link href="/login?next=/tasks" style={{ color: "var(--gold2)", fontWeight: 700 }}>Login करो</Link>.</p>
+        <p className="su-muted">Complete मार्क करने के लिए Browser में Cookies चालू रखो और <Link href="/tasks" style={{ color: "var(--gold2)", fontWeight: 700 }}>page दोबारा खोलो</Link>.</p>
       )}
       {err && <p role="alert" className="text-[13px]" style={{ color: "#fca5a5" }}>{err}</p>}
       <div className="su-list">

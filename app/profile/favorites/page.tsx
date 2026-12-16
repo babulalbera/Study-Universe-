@@ -15,9 +15,9 @@ export default async function FavoritesPage() {
   if (!user) {
     return (
       <>
-        <PageHeader title="❤ Meri Favorites" subtitle="Login karne par yahan tumhari saved Books, Tests aur Folders dikhenge." />
+        <PageHeader title="❤ Meri Favorites" subtitle="Yahan tumhari saved Books, Tests aur Folders dikhenge. (Browser me Cookies chalu rakho.)" />
         <div className="su-row">
-          <Link className="su-btn su-btn-primary" href="/login?next=/profile/favorites">Login</Link>
+          <Link className="su-btn su-btn-primary" href="/profile/favorites">Dobara try karo</Link>
         </div>
       </>
     );

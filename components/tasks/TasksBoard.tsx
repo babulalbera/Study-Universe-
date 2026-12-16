@@ -97,8 +97,8 @@ export default function TasksBoard({ initial, loggedIn }: { initial: Record<stri
   if (!loggedIn) {
     return (
       <div className="su-item" style={{ flexDirection: "column", alignItems: "flex-start", gap: 8 }}>
-        <p style={{ fontFamily: "var(--dev)" }}>Tasks dekhne ke liye pehle Login karo।</p>
-        <Link className="su-btn su-btn-primary" href="/login?next=/tasks">Login करो</Link>
+        <p style={{ fontFamily: "var(--dev)" }}>Tasks abhi load nahi hue. Browser me Cookies chalu rakho aur page dobara kholo।</p>
+        <Link className="su-btn su-btn-primary" href="/tasks">Dobara try karo</Link>
       </div>
     );
   }

@@ -21,7 +21,7 @@ type Done = Record<Key, boolean>;
 const NONE: Done = { yt: false, tg: false };
 
 // In pages par popup nahi aata: Home, login, admin, legal. Baaki har page ek "feature" maana jata hai.
-const EXEMPT = ["/admin", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/privacy", "/terms", "/about", "/contact"];
+const EXEMPT = ["/admin", "/admin-login", "/login", "/signup", "/auth", "/forgot-password", "/reset-password", "/privacy", "/terms", "/about", "/contact"];
 const exemptPath = (p: string) => p === "/" || EXEMPT.some((s) => p === s || p.startsWith(s + "/"));
 
 const load = (): Done => {

@@ -18,7 +18,7 @@ const text = (msg: string, status: number) =>
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const user = await getUser();
-  if (!user) return text("Login zaroori hai", 401);
+  if (!user) return text("Session nahi mila. Page refresh karke dobara try karo.", 401);
 
   const supabase = await createClient();
   const { data } = await supabase.from("books").select("external_url").eq("id", id).eq("is_published", true).maybeSingle();

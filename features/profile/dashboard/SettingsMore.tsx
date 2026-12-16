@@ -19,9 +19,9 @@ const IcInfo = () => <svg {...sv}><circle cx="12" cy="12" r="9" /><path d="M12 1
 const IcOut = () => <svg {...sv}><path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M16 8l4 4-4 4M20 12H9" /></svg>;
 const Chev = () => <svg {...sv} width={17} height={17}><path d="m9 6 6 6-6 6" /></svg>;
 
-type Props = { lang: Lang; favCount: number; notifyOn: boolean };
+type Props = { lang: Lang; favCount: number; notifyOn: boolean; showLogout?: boolean };
 
-export default function SettingsMore({ lang: initialLang, favCount, notifyOn: initialNotify }: Props) {
+export default function SettingsMore({ lang: initialLang, favCount, notifyOn: initialNotify, showLogout = false }: Props) {
   const router = useRouter();
   const toast = useToast();
   const [, start] = useTransition();
@@ -131,15 +131,17 @@ export default function SettingsMore({ lang: initialLang, favCount, notifyOn: in
           {aboutOpen ? <p className="pr-about">{t.aboutInfo}</p> : null}
         </div>
 
-        <div className="pr-item">
-          <form action={logout}>
-            <button type="submit" className="pr-row danger">
-              <span className="pr-ric" style={{ ["--c" as string]: "#fb7185" }}><IcOut /></span>
-              <span className="pr-rt"><b>{t.logout}</b><small>{t.logoutSub}</small></span>
-              <span className="pr-rc"><Chev /></span>
-            </button>
-          </form>
-        </div>
+        {showLogout ? (
+          <div className="pr-item">
+            <form action={logout}>
+              <button type="submit" className="pr-row danger">
+                <span className="pr-ric" style={{ ["--c" as string]: "#fb7185" }}><IcOut /></span>
+                <span className="pr-rt"><b>{t.logout}</b><small>{t.logoutSub}</small></span>
+                <span className="pr-rc"><Chev /></span>
+              </button>
+            </form>
+          </div>
+        ) : null}
       </div>
     </section>
   );

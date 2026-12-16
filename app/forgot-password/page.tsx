@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// Ab Email/Password login nahi hai (sirf Google), isliye Password bhoolne ka option bhi nahi.
+// Password system hata diya gaya hai.
 export default function ForgotPasswordPage() {
-  redirect("/login");
+  redirect("/");
 }

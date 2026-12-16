@@ -6,7 +6,7 @@ import { getUser, requireAdmin } from "@/lib/auth";
 // Asli suraksha: Server par database ke role se jaanch. Admin nahi to 404.
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const user = await getUser();
-  if (!user) redirect("/login?next=/admin");
+  if (!user) redirect("/admin-login?next=/admin");
   await requireAdmin();
   return (
     <div className="adm">

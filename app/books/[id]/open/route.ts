@@ -11,7 +11,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
   const origin = url.origin;
   const download = url.searchParams.get("dl") === "1";
   const user = await getUser();
-  if (!user) return NextResponse.redirect(`${origin}/login?next=${encodeURIComponent(`/books/${id}/open${download ? "?dl=1" : ""}`)}`);
+  if (!user) return NextResponse.redirect(`${origin}/books`); // session nahi mila (cookies band?)
 
   const supabase = await createClient();
   const { data } = await supabase.from("books").select("title, storage_path, external_url").eq("id", id).eq("is_published", true).maybeSingle();

@@ -31,7 +31,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <BioEditor bio={bio} />
           </details>
           <details className="ov-sec set-acc" open={open === "account"}>
-            <summary><span className="ov-ic ov-ic-sm"><Icon name="shield" /></span><span className="ov-ttx"><b>Account & Security</b><small>Password, email, logout, data, delete</small></span><span className="set-chev"><Icon name="chevron" size={18} /></span></summary>
+            <summary><span className="ov-ic ov-ic-sm"><Icon name="shield" /></span><span className="ov-ttx"><b>Account & Security</b><small>Guest account, data download, delete</small></span><span className="set-chev"><Icon name="chevron" size={18} /></span></summary>
             <AccountSection p={p} />
           </details>
           <details className="ov-sec set-acc" open={open === "help"}>
@@ -41,8 +41,8 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         </>
       ) : (
         <section className="ov-sec">
-          <p className="pd-dim">Settings dekhne ke liye Login karo.</p>
-          <div className="pd-row"><Link className="pbtn pbtn-gold" href="/login?next=/profile/settings">Login</Link></div>
+          <p className="pd-dim">Settings abhi load nahi hui. Browser me Cookies chalu rakho aur page dobara kholo.</p>
+          <div className="pd-row"><Link className="pbtn pbtn-gold" href="/profile/settings">Dobara try karo</Link></div>
         </section>
       )}
     </div>

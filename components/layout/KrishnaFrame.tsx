@@ -9,7 +9,7 @@ import KrishnaStrip from "@/components/home/KrishnaStrip";
 // "/courses/" ka matlab: Courses ki list par box dikhenge, par kisi Course/Folder/Video ke andar jaate hi nahi.
 const HIDE = ["/admin", "/auth", "/mock-tests/", "/courses/"];
 // Login/Signup card ke andar apna Krishna box hai, isliye yahan dono box nahi. Wapas dikhana ho to list se hata do.
-const HIDE_ALL = ["/login", "/signup", "/forgot-password"];
+const HIDE_ALL = ["/login", "/signup", "/forgot-password", "/admin-login"];
 
 export default function KrishnaFrame({ children }: { children: ReactNode }) {
   const path = usePathname();

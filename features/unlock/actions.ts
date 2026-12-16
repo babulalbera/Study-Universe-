@@ -20,7 +20,7 @@ function fail(code: string): never {
 // "Code generate karo": one-time token + code banta hai, aur token wale page ka short link khulta hai.
 export async function startUnlock(formData: FormData) {
   const user = await getUser();
-  if (!user) redirect("/login?next=/free-course");
+  if (!user) fail("error");
   if ((await getPremium()).premium) redirect("/free-course");
 
   const providers = await getEnabledProviders();
@@ -57,7 +57,7 @@ export async function startUnlock(formData: FormData) {
 // Website me code paste karke "Unlock karo": code isi user ka, ek baar ka, 60 minute ke andar aur reveal page dekha hua hona chahiye.
 export async function redeemCode(formData: FormData) {
   const user = await getUser();
-  if (!user) redirect("/login?next=/free-course");
+  if (!user) fail("error");
   if ((await getPremium()).premium) redirect("/free-course");
 
   const admin = createAdminClient();

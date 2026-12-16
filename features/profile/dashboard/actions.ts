@@ -1,5 +1,4 @@
 "use server";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
@@ -9,7 +8,7 @@ import { EXAMS, PERIODS, METRICS, SUBJECTS, UUID_RE } from "@/lib/profile-option
 import type { FormState } from "../types";
 
 const s = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
-const LOGIN: FormState = { error: "Pehle Login karo." };
+const LOGIN: FormState = { error: "Session nahi mila. Page refresh karke dobara koshish karo." };
 const bust = () => revalidatePath("/profile");
 
 // ---------- Profile details ----------
@@ -159,48 +158,6 @@ export async function toggleBookmark(bookId: string): Promise<{ ok: boolean; sav
 }
 
 // ---------- Account ----------
-export async function changePassword(_p: FormState, f: FormData): Promise<FormState> {
-  const user = await getUser();
-  if (!user || !user.email) return LOGIN;
-  const current = String(f.get("current") ?? "");
-  const next = String(f.get("next") ?? "");
-  const again = String(f.get("again") ?? "");
-  if (next.length < 8) return { fieldErrors: { next: "Naya password kam se kam 8 akshar ka ho" } };
-  if (next !== again) return { fieldErrors: { again: "Dono password same hone chahiye" } };
-  if (next === current) return { fieldErrors: { next: "Naya password purane se alag ho" } };
-  const supabase = await createClient();
-  const check = await supabase.auth.signInWithPassword({ email: user.email, password: current });
-  if (check.error) return { fieldErrors: { current: "Abhi ka password galat hai" } };
-  const { error } = await supabase.auth.updateUser({ password: next });
-  if (error) return { error: "Password nahi badla. Kuch der baad dobara koshish karo." };
-  return { message: "Password badal gaya ✓" };
-}
-
-export async function requestPasswordReset(): Promise<FormState> {
-  const user = await getUser();
-  if (!user?.email) return LOGIN;
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
-  const supabase = await createClient();
-  const { error } = await supabase.auth.resetPasswordForEmail(user.email, { redirectTo: `${origin}/auth/callback` });
-  if (error) return { error: "Email nahi ja paya. Supabase ki Email setting dekho." };
-  return { message: "Reset ka Link tumhare Email par bhej diya gaya." };
-}
-
-export async function changeEmail(_p: FormState, f: FormData): Promise<FormState> {
-  const user = await getUser();
-  if (!user) return LOGIN;
-  const email = s(f, "email");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { fieldErrors: { email: "Sahi email likho" } };
-  if (email === user.email) return { fieldErrors: { email: "Ye wahi email hai" } };
-  const h = await headers();
-  const origin = h.get("origin") ?? `https://${h.get("host")}`;
-  const supabase = await createClient();
-  const { error } = await supabase.auth.updateUser({ email }, { emailRedirectTo: `${origin}/auth/callback` });
-  if (error) return { error: "Email nahi badla. Dobara koshish karo." };
-  return { message: "Confirm karne ka Link bheja gaya. Link dabane ke baad hi Email badlega." };
-}
-
 export async function logoutAll() {
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "global" });
@@ -209,11 +166,9 @@ export async function logoutAll() {
 
 export async function deleteAccount(_p: FormState, f: FormData): Promise<FormState> {
   const user = await getUser();
-  if (!user || !user.email) return LOGIN;
+  if (!user) return LOGIN;
   if (s(f, "confirm") !== "DELETE") return { fieldErrors: { confirm: "Confirm ke liye DELETE (bade akshar) likho" } };
   const supabase = await createClient();
-  const check = await supabase.auth.signInWithPassword({ email: user.email, password: String(f.get("password") ?? "") });
-  if (check.error) return { fieldErrors: { password: "Password galat hai" } };
 
   let admin;
   try { admin = createAdminClient(); } catch { return { error: "Server par Delete ki suvidha chalu nahi hai (SUPABASE_SERVICE_ROLE_KEY chahiye)." }; }

@@ -6,7 +6,7 @@ import type { DayLog, Goal, MiniTask, StudyInput } from "@/lib/study-stats";
 
 export type NotifyPrefs = { new_content: boolean; daily_reminder: boolean; goal_reminder: boolean };
 export type FullProfile = {
-  id: string; email: string; emailVerified: boolean; lastSignIn: string | null; createdAt: string; provider: string;
+  id: string; email: string; emailVerified: boolean; lastSignIn: string | null; createdAt: string; provider: string; isGuest: boolean;
   role: "student" | "admin"; fullName: string; phone: string; targetExam: string; examDate: string | null;
   subjects: string[]; dailyGoal: number; avatarUrl: string | null; hasAvatar: boolean; prefs: NotifyPrefs;
 };
@@ -27,7 +27,7 @@ export const getFullProfile = cache(async (): Promise<FullProfile | null> => {
   const p = (r.notify_prefs ?? {}) as Partial<NotifyPrefs>;
   return {
     id: user.id, email: user.email ?? "", emailVerified: Boolean(user.email_confirmed_at), lastSignIn: user.last_sign_in_at ?? null,
-    createdAt: user.created_at, provider: String(user.app_metadata?.provider ?? "email"), role: row.role,
+    createdAt: user.created_at, provider: String(user.app_metadata?.provider ?? "email"), isGuest: user.is_anonymous === true, role: row.role,
     fullName: row.full_name, phone: typeof r.phone === "string" ? r.phone : "", targetExam: typeof r.target_exam === "string" ? r.target_exam : "",
     examDate: typeof r.exam_date === "string" ? r.exam_date : null, subjects: Array.isArray(r.favorite_subjects) ? (r.favorite_subjects as string[]) : [],
     dailyGoal: typeof r.daily_goal_minutes === "number" ? r.daily_goal_minutes : 120, avatarUrl, hasAvatar: Boolean(path),

@@ -28,10 +28,9 @@ export default async function ProfilePage() {
       <div className="pd">
         <section className="ov-sec">
           <h1 className="pd-h" style={{ fontSize: 18 }}>👤 Meri Profile</h1>
-          <p className="pd-dim">Login karne par yahan tumhari Profile, Study Overview aur Settings dikhengi.</p>
+          <p className="pd-dim">Profile abhi load nahi hui. Browser me Cookies chalu rakho aur page dobara kholo.</p>
           <div className="pd-row">
-            <Link className="pbtn pbtn-gold" href="/login?next=/profile">Login</Link>
-            <Link className="pbtn pbtn-ghost" href="/signup">Signup</Link>
+            <Link className="pbtn pbtn-gold" href="/profile">Dobara try karo</Link>
           </div>
         </section>
       </div>
@@ -51,7 +50,7 @@ export default async function ProfilePage() {
       <QuickAccess courseHref={settings.course_url || null} isAdmin={p.role === "admin"} favCount={favCount} bookCount={favs.books.length} lang={lang} />
       <StudyOverview input={study} mockCount={tests.submitted.length} lang={lang} />
       <ContinueLearning book={cont} lang={lang} />
-      <SettingsMore lang={lang} favCount={favCount} notifyOn={extras.notifyOn} />
+      <SettingsMore lang={lang} favCount={favCount} notifyOn={extras.notifyOn} showLogout={!p.isGuest} />
       <LearningCards input={study} lang={lang} />
       <CommunityRow socials={socials.map((s) => ({ key: s.key, name: s.name, href: s.href, icon: s.icon }))} lang={lang} />
       <div className="pr-foot">

@@ -31,7 +31,7 @@ const GOOGLE = (
 /* ================= MAIN =================
    Sirf "Continue with Google". Login/Signup tabs, Email-Password aur baaki social buttons hata diye.
    Layout har screen (mobile / tablet / desktop) par ek jaisa: ek hi column, ek hi card. */
-export default function AuthCard({ next, notice, gate = false }: { next?: string; notice?: string; gate?: boolean }) {
+export default function AuthCard({ next, notice, gate = false, admin = false }: { next?: string; notice?: string; gate?: boolean; admin?: boolean }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const cardRef = useRef<HTMLDivElement>(null);
@@ -50,7 +50,7 @@ export default function AuthCard({ next, notice, gate = false }: { next?: string
     setBusy(true);
     setMsg("");
     try {
-      const r = await oauthLogin("google", next ?? "/profile");
+      const r = await oauthLogin("google", next ?? "/admin");
       if (r.url) { window.location.assign(r.url); return; }
       setBusy(false);
       setMsg(
@@ -77,7 +77,7 @@ export default function AuthCard({ next, notice, gate = false }: { next?: string
     <div className="ac-wrap ac-fixed">
       <div className="ac-tilt">
         <div className="ac-card" ref={cardRef}>
-          <h1 className="ac-sr">Study Universe — Google se Continue karo</h1>
+          <h1 className="ac-sr">Study Universe — Admin Login</h1>
 
           {/* Krishna box */}
           <aside className="ac-story">
@@ -86,8 +86,8 @@ export default function AuthCard({ next, notice, gate = false }: { next?: string
 
           <div className="ac-formside">
             <div className="ac-head">
-              <h2>अपने Account में जाओ।</h2>
-              <p>Wapas aao — aaj ka task wait kar raha hai.</p>
+              <h2>{admin ? "Admin Login" : "अपने Account में जाओ।"}</h2>
+              <p>{admin ? "Sirf Admin ke liye. Baaki visitors ko login ki zaroorat nahi hai." : "Wapas aao — aaj ka task wait kar raha hai."}</p>
             </div>
 
             <div className="ac-form">
