@@ -46,16 +46,23 @@ const svg = (children: ReactNode, size = 24) => (
   </svg>
 );
 
+// Brand logo (bhare hue) — YouTube aur Telegram
+const fillSvg = (children: ReactNode, size = 26) => (
+  <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">{children}</svg>
+);
+const LOGO = {
+  yt: fillSvg(<><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8z" /><path d="m10 15 5-3-5-3z" fill="#fff" /></>, 28),
+  tg: fillSvg(<path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />, 26),
+};
+
 const I = {
-  yt: <><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="M10 9.5v5l4.5-2.5z" /></>,
-  tg: <><path d="M21 3L3 10.2l6 2.4 2.4 6.6 3.2-4.3 4.6 3.4L21 3z" /><path d="M9 12.6L21 3" /></>,
   out: <path d="M7 17L17 7M9 7h8v8" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
 };
 
-const CHANNELS: { key: Key; title: string; desc: string; cta: string; ctaDone: string; icon: ReactNode; match: (l: SocialLinkData) => boolean }[] = [
-  { key: "yt", title: "YouTube Channel", desc: "Free Lectures • Exam Updates • Classes", cta: "Subscribe now", ctaDone: "Subscribed", icon: I.yt, match: (l) => l.key === "yt" || /youtube/i.test(l.name) },
-  { key: "tg", title: "Telegram Channel", desc: "PDFs • Notes • Mock Tests • Study Material", cta: "Join Telegram", ctaDone: "Joined", icon: I.tg, match: (l) => l.key === "tg" || /telegram/i.test(l.name) },
+const CHANNELS: { key: Key; title: string; desc: string; cta: string; ctaDone: string; short: string; icon: ReactNode; match: (l: SocialLinkData) => boolean }[] = [
+  { key: "yt", title: "YouTube Channel", desc: "Free Lectures • Exam Updates • Classes", cta: "Subscribe now", ctaDone: "Subscribed", short: "Subscribe", icon: LOGO.yt, match: (l) => l.key === "yt" || /youtube/i.test(l.name) },
+  { key: "tg", title: "Telegram Channel", desc: "PDFs • Notes • Mock Tests • Study Material", cta: "Join Telegram", ctaDone: "Joined", short: "Join", icon: LOGO.tg, match: (l) => l.key === "tg" || /telegram/i.test(l.name) },
 ];
 
 export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
@@ -145,14 +152,15 @@ export default function CommunityGate({ links }: { links: SocialLinkData[] }) {
                   const href = c.key === "yt" ? YT_URL : links.find(c.match)?.href ?? null;
                   const ok = done[c.key];
                   return (
-                    <a key={c.key} className={`ac-sbtn gt-btn gt-${c.key}${ok ? " is-done" : ""}`} href={href ?? "#"} target="_blank" rel="noopener noreferrer" onClick={mark(c.key, href)}>
+                    <a key={c.key} className={`ac-sbtn gt-btn gt-${c.key}${ok ? " is-done" : ""}`} href={href ?? "#"} target="_blank" rel="noopener noreferrer"
+                      aria-label={`${ok ? c.ctaDone : c.cta} — ${c.title}`} onClick={mark(c.key, href)}>
                       <span className="ac-lbl">
-                        {svg(c.icon, 24)}
+                        <span className="gt-ico">{ok ? svg(I.check, 24) : c.icon}</span>
                         <span className="gt-txt">
-                          <b>{ok ? c.ctaDone : c.cta}</b>
-                          <small>{c.title} • {c.desc}</small>
+                          <b>{c.title}</b>
+                          <small>{c.desc}</small>
                         </span>
-                        <span className="gt-chip">{svg(ok ? I.check : I.out, 15)}</span>
+                        <span className="gt-cta">{ok ? <>{svg(I.check, 13)}Done</> : <>{c.short}{svg(I.out, 13)}</>}</span>
                       </span>
                     </a>
                   );

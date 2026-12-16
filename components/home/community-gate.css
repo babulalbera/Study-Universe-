@@ -25,39 +25,143 @@ html.gt-open,
 html.gt-open body { overflow: hidden; }
 html.gt-open body > :not(.gt-ov):not(#toast) { visibility: hidden; }
 
-/* ---------- YouTube / Telegram buttons ---------- */
+/* ---------- YouTube / Telegram boxes ----------
+   Rang brand ke (YouTube laal, Telegram neela), done hone par hara. Theme badalne par bhi yahi rahte hain.
+   Animation: andar aate waqt ek-ek karke uthna, halka saans lene jaisa glow, chamak ki patti, tairta icon.
+   Hover (sirf mouse wale device par): box upar uthta hai, icon ghoomta hai, arrow aage badhta hai. */
+@keyframes gt-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } }
+@keyframes gt-sheen { 0%, 55% { left: -60%; } 100% { left: 135%; } }
+@property --gt-g { syntax: "<number>"; inherits: false; initial-value: 0; }
+@keyframes gt-breathe { 0%, 100% { --gt-g: 0; } 50% { --gt-g: 1; } }
+@keyframes gt-play { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
+@keyframes gt-fly { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(2px, -3px) rotate(-6deg); } }
+@keyframes gt-pop { 0% { transform: scale(0.3) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.2) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@keyframes gt-ring { 0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); } 100% { box-shadow: 0 0 0 16px rgba(74, 222, 128, 0); } }
+
 .gt-ov .gt-btn {
   height: auto;
-  min-height: 60px;
-  padding: 10px 16px;
+  min-height: 68px;
+  padding: 11px 12px 11px 11px;
   justify-content: flex-start;
   text-align: left;
   color: #fff;
+  border-radius: 22px;
+  transition: transform 0.25s var(--ac-ease), box-shadow 0.3s, filter 0.3s, border-color 0.3s;
 }
 .gt-ov .gt-btn .ac-lbl { display: flex; align-items: center; gap: 12px; width: 100%; }
-.gt-ov .gt-btn svg { width: 24px; height: 24px; flex: none; }
-.gt-ov .gt-btn .gt-chip svg { width: 15px; height: 15px; }
-.gt-ov .gt-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
-.gt-ov .gt-txt b { font: 700 15px/1.2 var(--ac-sans); }
-.gt-ov .gt-txt small { font: 400 11.5px/1.35 var(--ac-sans); opacity: 0.88; }
-.gt-ov .gt-chip { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
 
+/* chamak ki patti (jo box abhi baaki hai unhi par) */
+.gt-ov .gt-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 42%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: gt-sheen 4.4s ease-in-out infinite;
+}
+.gt-ov .gt-tg::after { animation-delay: 1.8s; }
+
+/* Icon ka safed dabba */
+.gt-ov .gt-ico {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s var(--ac-ease);
+}
+.gt-ov .gt-ico svg { display: block; flex: none; }
+.gt-ov .gt-yt .gt-ico { color: #ff0000; }
+.gt-ov .gt-tg .gt-ico { color: #229ed9; }
+
+/* Text */
+.gt-ov .gt-txt { display: grid; gap: 3px; flex: 1; min-width: 0; }
+.gt-ov .gt-txt b { font: 700 15.5px/1.2 var(--ac-sans); letter-spacing: 0.1px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.gt-ov .gt-txt small { font: 400 11.5px/1.35 var(--ac-sans); opacity: 0.92; }
+
+/* Dahine taraf Subscribe / Join wali goli (pill) */
+.gt-ov .gt-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  padding: 8px 12px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.96);
+  font: 800 12.5px/1 var(--ac-sans);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+.gt-ov .gt-cta svg { width: 13px; height: 13px; flex: none; transition: transform 0.25s var(--ac-ease); }
+.gt-ov .gt-yt .gt-cta { color: #c4121a; }
+.gt-ov .gt-tg .gt-cta { color: #1275ad; }
+
+/* halka saans lene jaisa glow: --gt-g 0 se 1 hota hai, rang --gc se */
+.gt-ov .gt-yt:not(.is-done),
+.gt-ov .gt-tg:not(.is-done) {
+  box-shadow:
+    0 calc(8px + 4px * var(--gt-g)) calc(22px + 14px * var(--gt-g)) rgba(var(--gc), calc(0.28 + 0.27 * var(--gt-g))),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+/* ----- YouTube (laal) ----- */
 .gt-ov .gt-yt {
-  background: linear-gradient(180deg, #e0393e, #a8222a);
-  border-color: rgba(255, 130, 130, 0.5);
-  box-shadow: 0 8px 22px rgba(220, 38, 38, 0.3);
+  background: linear-gradient(135deg, #ff3d3d 0%, #d4141c 52%, #9a0c13 100%);
+  border-color: rgba(255, 170, 170, 0.5);
+  --gc: 255, 60, 60;
+  animation: gt-in 0.55s var(--ac-ease) 0.1s both, gt-breathe 3.2s ease-in-out 0.7s infinite;
 }
+.gt-ov .gt-yt .gt-ico svg { animation: gt-play 2.4s ease-in-out infinite; }
+
+/* ----- Telegram (neela) ----- */
 .gt-ov .gt-tg {
-  background: linear-gradient(180deg, #1b86c8, #0f5f94);
-  border-color: rgba(125, 195, 240, 0.5);
-  box-shadow: 0 8px 22px rgba(14, 116, 180, 0.3);
+  background: linear-gradient(135deg, #3dbdf7 0%, #229ed9 50%, #12689f 100%);
+  border-color: rgba(170, 220, 250, 0.55);
+  --gc: 55, 182, 245;
+  animation: gt-in 0.55s var(--ac-ease) 0.22s both, gt-breathe 3.2s ease-in-out 0.9s infinite;
 }
+.gt-ov .gt-tg .gt-ico svg { animation: gt-fly 2.6s ease-in-out infinite; }
+
+/* ----- Done (hara) ----- */
 .gt-ov .gt-btn.is-done {
-  background: color-mix(in srgb, var(--em, #34d399) 24%, transparent);
-  border-color: color-mix(in srgb, var(--em, #34d399) 60%, transparent);
-  box-shadow: none;
+  background: linear-gradient(135deg, #22b866 0%, #14864a 55%, #0c5e33 100%);
+  border-color: rgba(134, 239, 172, 0.55);
+  box-shadow: 0 8px 22px rgba(34, 197, 94, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  animation: gt-ring 0.9s ease-out 1;
+}
+.gt-ov .gt-btn.is-done::after { display: none; }
+.gt-ov .gt-btn.is-done .gt-ico { color: #16a34a; }
+.gt-ov .gt-btn.is-done .gt-ico svg { animation: gt-pop 0.55s var(--ac-ease) both; stroke-width: 3; }
+.gt-ov .gt-btn.is-done .gt-cta { background: rgba(255, 255, 255, 0.2); color: #fff; box-shadow: none; }
+
+/* Hover / press */
+@media (hover: hover) {
+  .gt-ov .gt-btn:hover { transform: translateY(-3px) scale(1.015); filter: saturate(1.12) brightness(1.06); animation-play-state: paused, paused; }
+  .gt-ov .gt-yt:not(.is-done):hover { box-shadow: 0 16px 38px rgba(255, 50, 50, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .gt-ov .gt-tg:not(.is-done):hover { box-shadow: 0 16px 38px rgba(40, 170, 235, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+  .gt-ov .gt-btn.is-done:hover { box-shadow: 0 14px 32px rgba(34, 197, 94, 0.5); }
+  .gt-ov .gt-btn:hover .gt-ico { transform: rotate(-8deg) scale(1.1); }
+  .gt-ov .gt-btn:hover .gt-cta svg { transform: translate(3px, -3px); }
+  .gt-ov .gt-btn:hover::after { animation-duration: 1.1s; }
+}
+.gt-ov .gt-btn:active { transform: scale(0.97); }
+
+/* Bahut chhote phone par thoda compact */
+@media (max-width: 359px) {
+  .gt-ov .gt-ico { width: 40px; height: 40px; border-radius: 13px; }
+  .gt-ov .gt-txt b { font-size: 14px; }
+  .gt-ov .gt-cta { padding: 7px 10px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gt-ov > .ac-wrap { animation: none; }
+  .gt-ov > .ac-wrap,
+  .gt-ov .gt-btn,
+  .gt-ov .gt-btn::after,
+  .gt-ov .gt-ico svg { animation: none !important; }
 }
