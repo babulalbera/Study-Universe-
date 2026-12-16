@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         <h3>सुरक्षा</h3>
         <p>आपका निजी डेटा दूसरे Users को नहीं दिखता। हमारे पास आपका Password या Email नहीं होता (Admin को छोड़कर, जो Google से Login करता है)।</p>
         <h3>आपके अधिकार</h3>
-        <p>आप Profile > Settings से अपना डेटा Download कर सकते हैं और अपना Guest डेटा हटा सकते हैं।</p>
+        <p>आप Profile → Settings से अपना डेटा Download कर सकते हैं और अपना Guest डेटा हटा सकते हैं।</p>
         <p className="text-[12px] text-[color:var(--mute)]">
           नोट: Site चालू करने से पहले इस Policy को अपनी असली स्थिति के अनुसार जाँच/बदल लें।
         </p>
